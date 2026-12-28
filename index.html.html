@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Soal Makroekonomi — Sadono Sukirno</title>
+  <!-- Google Fonts: Pixel Art (Press Start 2P & Pixelify Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Pixelify Sans"', 'monospace'],
+            pixel: ['"Press Start 2P"', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#dde4ff',
+              200: '#c3cfff',
+              300: '#98adff',
+              400: '#6f85ff',
+              500: '#4f5fff',
+              600: '#3f47e6',
+              700: '#2d33b8',
+              800: '#25298f',
+              900: '#1e1b4b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      /* Semua sudut menjadi kotak tajam bergaya pixel art */
+      border-radius: 0 !important;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 16px;
+      background-color: #f4f1ea;
+      /* Pola latar belakang grid piksel halus */
+      background-image:
+        linear-gradient(to right, rgba(30, 27, 75, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 27, 75, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #1e1b4b;
+      image-rendering: pixelated;
+    }
+
+    /* Judul utama dengan font arcade Press Start 2P */
+    h1, h2, .pixel-title {
+      font-family: 'Press Start 2P', monospace;
+      letter-spacing: -0.02em;
+      line-height: 1.5 !important;
+    }
+    h1 {
+      font-size: clamp(1.15rem, 2.4vw, 1.85rem) !important;
+    }
+    h2 {
+      font-size: clamp(0.95rem, 1.8vw, 1.25rem) !important;
+    }
+    h3, h4 {
+      font-family: 'Pixelify Sans', monospace;
+      font-weight: 700;
+    }
+
+    /* Border tebal ala pixel art */
+    header,
+    footer,
+    article,
+    input,
+    code,
+    .border,
+    .border-slate-200,
+    .border-slate-300,
+    .border-brand-200,
+    .border-emerald-200,
+    .border-emerald-300,
+    .border-amber-200,
+    .border-rose-200,
+    .border-rose-300 {
+      border-width: 2px !important;
+      border-color: #1e1b4b !important;
+    }
+
+    header {
+      border-top-width: 0 !important;
+      border-left-width: 0 !important;
+      border-right-width: 0 !important;
+      border-bottom: 4px solid #1e1b4b !important;
+      background-color: #fffdf7 !important;
+      box-shadow: 0 4px 0 rgba(30, 27, 75, 0.12);
+    }
+
+    footer {
+      border-bottom-width: 0 !important;
+      border-left-width: 0 !important;
+      border-right-width: 0 !important;
+      border-top: 4px solid #1e1b4b !important;
+      background-color: #fffdf7 !important;
+    }
+
+    /* Override kartu & kontainer agar punya efek bayangan piksel keras */
+    .shadow-sm,
+    .shadow-md,
+    .shadow-lg,
+    .shadow-2xl,
+    article,
+    #formula-modal > div,
+    #reset-modal > div {
+      box-shadow: 4px 4px 0 #1e1b4b !important;
+    }
+
+    .bg-white {
+      background-color: #fffdf7 !important;
+    }
+
+    /* Efek tombol retro yang terasa "ditekan" saat diklik */
+    button {
+      border: 2px solid #1e1b4b;
+      box-shadow: 3px 3px 0 #1e1b4b;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease !important;
+    }
+    button:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #1e1b4b;
+    }
+    button:active {
+      transform: translate(2px, 2px) !important;
+      box-shadow: 1px 1px 0 #1e1b4b !important;
+    }
+    /* Kecualikan tombol logo header agar lebih rapi */
+    header button:first-child {
+      border: none;
+      box-shadow: none;
+    }
+    header button:first-child:hover,
+    header button:first-child:active {
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Input angka gaya retro */
+    input[type="text"] {
+      background-color: #ffffff !important;
+      border: 3px solid #1e1b4b !important;
+      box-shadow: inset 3px 3px 0 rgba(30, 27, 75, 0.08);
+      font-family: 'Pixelify Sans', monospace;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    input[type="text"]:focus {
+      outline: none !important;
+      border-color: #3f47e6 !important;
+      box-shadow: 3px 3px 0 #3f47e6, inset 3px 3px 0 rgba(63, 71, 230, 0.08) !important;
+    }
+
+    /* Kotak rumus / kode */
+    code {
+      font-family: 'Pixelify Sans', monospace !important;
+      background-color: #e0e7ff !important;
+      color: #1e1b4b !important;
+      box-shadow: 2px 2px 0 #1e1b4b;
+    }
+
+    /* Progress bar dengan border piksel */
+    #landing-total-bar,
+    #active-chapter-progress-bar {
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* Kartu soal yang sudah benar / salah */
+    article.border-emerald-300 {
+      border-color: #065f46 !important;
+      box-shadow: 4px 4px 0 #065f46 !important;
+    }
+    article.border-rose-300 {
+      border-color: #9f1239 !important;
+      box-shadow: 4px 4px 0 #9f1239 !important;
+    }
+
+    /* Area hero dengan latar pixel krem-biru */
+    #landing-view > section:first-child {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(63, 71, 230, 0.04) 0px,
+          rgba(63, 71, 230, 0.04) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        #eef2ff !important;
+      border-bottom: 4px solid #1e1b4b !important;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s steps(4, end);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar for horizontal tab bars on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header Sticky -->
+  <header class="sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo / Judul -->
+      <button onclick="showLanding()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 bg-brand-600 text-white border-2 border-[#1e1b4b] shadow-[3px_3px_0_#1e1b4b] flex items-center justify-center font-pixel text-sm group-hover:bg-brand-700 transition">
+          M
+        </div>
+        <div class="leading-tight">
+          <div class="pixel-title text-[#1e1b4b] text-[10px] sm:text-xs group-hover:text-brand-700 transition">
+            Bank Soal Makro
+          </div>
+          <div class="text-xs text-slate-600 hidden sm:block font-medium">
+            Sadono Sukirno (Bab 2, 4, 5, 6)
+          </div>
+        </div>
+      </button>
+
+      <!-- Aksi Header -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="header-progress-pill" class="hidden sm:flex items-center gap-2 bg-brand-50 border border-brand-100 text-brand-700 px-3 py-1.5 rounded-full text-xs font-semibold">
+          <span>Total Benar:</span>
+          <span id="header-total-correct">0</span>/<span id="header-total-questions">600</span>
+        </div>
+        <button onclick="showLanding()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          Beranda
+        </button>
+        <button onclick="openFormulaModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100 transition">
+          Rumus
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HALAMAN PEMBUKA (LANDING VIEW) -->
+  <main id="landing-view" class="flex-1 w-full fade-in">
+    <!-- Hero -->
+    <section class="bg-gradient-to-b from-brand-50 via-white to-slate-50 border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-semibold mb-4">
+            Persiapan UAS Makroekonomi • 600 Soal Cerita Kuantitatif
+          </span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight mb-4">
+            Latihan Soal Penalaran Makroekonomi
+            <span class="text-brand-600">Sadono Sukirno</span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+            Dilengkapi <strong>rangkuman materi lengkap</strong> di setiap bab serta <strong>150 soal cerita hitungan per bab</strong> yang terbagi dalam 3 tingkat kesulitan: <strong>Normal</strong>, <strong>Sulit</strong>, dan <strong>Sangat Sulit</strong>. Semua jawaban dikoreksi otomatis beserta pembahasan langkah demi langkah.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="startPractice('bab2', 'summary')" class="px-6 py-3.5 rounded-2xl bg-brand-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-600/20 hover:bg-brand-700 active:scale-[0.98] transition">
+              Mulai Belajar Sekarang →
+            </button>
+            <button onclick="openFormulaModal()" class="px-6 py-3.5 rounded-2xl bg-white text-slate-700 font-semibold text-sm sm:text-base border border-slate-200 hover:bg-slate-50 transition">
+              Lihat Ringkasan Rumus
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Fitur & Progres -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10 sm:mt-12">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Total Bank Soal</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">600</div>
+            <div class="text-xs text-slate-500 mt-1">150 soal cerita / bab</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Tingkat Kesulitan</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-brand-600">3 Level</div>
+            <div class="text-xs text-slate-500 mt-1">Normal • Sulit • Sangat Sulit</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Cakupan Materi</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">4 Bab</div>
+            <div class="text-xs text-slate-500 mt-1">Bab 2, 4, 5, dan 6</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-brand-200 bg-brand-50/40 p-4 sm:p-5 shadow-sm">
+            <div class="text-xs font-semibold text-brand-700 uppercase tracking-wide mb-1">Progres Kamu</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-brand-700">
+              <span id="landing-total-correct">0</span><span class="text-base font-semibold text-brand-400"> / 600</span>
+            </div>
+            <div class="w-full h-2 bg-brand-100 rounded-full mt-2 overflow-hidden">
+              <div id="landing-total-bar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Pilihan Bab -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Pilih Segmen Materi</h2>
+          <p class="text-sm text-slate-500 mt-1">Setiap bab berisi halaman rangkuman konsep inti dan 150 latihan soal cerita kuantitatif.</p>
+        </div>
+      </div>
+      <div id="landing-chapters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Diisi oleh JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- HALAMAN BELAJAR / LATIHAN (PRACTICE VIEW) -->
+  <main id="practice-view" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 fade-in">
+    <!-- Tab Navigasi Bab -->
+    <div id="chapter-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5">
+      <!-- Diisi oleh JS -->
+    </div>
+
+    <!-- Header Bab & Sub-Tab (Rangkuman / Latihan Soal) -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div id="active-chapter-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold mb-2">
+            BAB 2
+          </div>
+          <h1 id="active-chapter-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Penghitungan Pendapatan Nasional
+          </h1>
+          <p id="active-chapter-desc" class="text-sm text-slate-500 mt-1">
+            Ringkasan materi dan 150 soal cerita hitungan kuantitatif.
+          </p>
+        </div>
+
+        <!-- Progres Bab -->
+        <div class="flex items-center gap-4 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 min-w-[220px]">
+          <div class="flex-1">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
+              <span>Progres Bab</span>
+              <span id="active-chapter-progress-text">0 / 150</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="active-chapter-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-Navigasi: Rangkuman Materi vs Latihan Soal -->
+      <div class="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-slate-100">
+        <button id="subtab-summary" onclick="selectSubTab('summary')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          📖 Rangkuman Materi
+        </button>
+        <button id="subtab-questions" onclick="selectSubTab('questions')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          ✏️ Latihan Soal (150)
+        </button>
+      </div>
+    </div>
+
+    <!-- SEKSI 1: RANGKUMAN MATERI -->
+    <section id="summary-section" class="fade-in">
+      <!-- Diisi oleh JS -->
+    </section>
+
+    <!-- SEKSI 2: LATIHAN SOAL -->
+    <section id="questions-section" class="hidden fade-in">
+      <!-- Bar Tingkat Kesulitan & Filter -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-6 space-y-4">
+        <!-- Opsi Tingkat Kesulitan -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Pilih Tingkat Kesulitan (50 Soal / Level)
+          </div>
+          <div id="difficulty-tabs" class="flex flex-wrap items-center gap-2">
+            <!-- Diisi oleh JS -->
+          </div>
+        </div>
+
+        <!-- Filter Status & Tombol Reset -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">
+              Semua (50)
+            </button>
+            <button data-filter="unanswered" onclick="setFilter('unanswered')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">
+              Belum Dijawab
+            </button>
+            <button data-filter="correct" onclick="setFilter('correct')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">
+              Benar
+            </button>
+            <button data-filter="wrong" onclick="setFilter('wrong')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">
+              Salah
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-500 hidden md:inline">Tips: Desimal boleh pakai koma (,) atau titik (.)</span>
+            <button onclick="openResetModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition">
+              Reset Progres
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar Kartu Soal -->
+      <div id="questions-list" class="space-y-4">
+        <!-- Diisi oleh JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Bank Soal Makroekonomi • Disusun berdasarkan buku Sadono Sukirno</span>
+      <span>Progres tersimpan otomatis di browser kamu</span>
+    </div>
+  </footer>
+
+  <!-- MODAL RUMUS CEPAT -->
+  <div id="formula-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Ringkasan Rumus Cepat</h3>
+          <p id="formula-modal-subtitle" class="text-xs text-slate-500">Kumpulan rumus kunci Makroekonomi (Bab 2, 4, 5, 6)</p>
+        </div>
+        <button onclick="closeFormulaModal()" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition text-lg font-bold">
+          ×
+        </button>
+      </div>
+      <div id="formula-modal-body" class="p-5 overflow-y-auto space-y-4 text-sm">
+        <!-- Diisi oleh JS -->
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button onclick="closeFormulaModal()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI RESET -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 fade-in">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Reset Progres Jawaban?</h3>
+      <p id="reset-modal-desc" class="text-sm text-slate-600 mb-6">
+        Pilih apakah kamu ingin mereset tingkat kesulitan yang sedang aktif saja atau seluruh soal di bab ini.
+      </p>
+      <div class="flex flex-col gap-2">
+        <button onclick="confirmReset('level')" class="w-full px-4 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition">
+          Reset Level Aktif Saja
+        </button>
+        <button onclick="confirmReset('chapter')" class="w-full px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-sm font-semibold hover:bg-rose-100 transition">
+          Reset Seluruh Bab Ini
+        </button>
+        <button onclick="closeResetModal()" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition mt-1">
+          Batal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONSTANTA & DATA MATERI
+    // =========================================================================
+    const STORAGE_KEY = 'makro_sukirno_bank_v3';
+
+    const CHAPTERS = [
+      {
+        id: 'bab2',
+        code: 'BAB 2',
+        title: 'Penghitungan Pendapatan Nasional',
+        shortTitle: 'Pendapatan Nasional',
+        desc: 'PDB, PNB, NNP, NI (harga faktor), PI, DI, nilai tambah, PDB riil, inflasi, dan pertumbuhan ekonomi.',
+        accent: 'indigo'
+      },
+      {
+        id: 'bab4',
+        code: 'BAB 4',
+        title: 'Keseimbangan Ekonomi Dua Sektor',
+        shortTitle: 'Ekonomi 2 Sektor',
+        desc: 'Konsumsi, tabungan, MPC/MPS, APC/APS, keseimbangan Y = C + I dan S = I, multiplier, serta NPV investasi.',
+        accent: 'emerald'
+      },
+      {
+        id: 'bab5',
+        code: 'BAB 5',
+        title: 'Keseimbangan Ekonomi Tiga Sektor',
+        shortTitle: 'Ekonomi 3 Sektor',
+        desc: 'Pajak tetap & proporsional, pengeluaran pemerintah, keseimbangan Y = C + I + G, multiplier fiskal, dan jurang inflasi/deflasi.',
+        accent: 'amber'
+      },
+      {
+        id: 'bab6',
+        code: 'BAB 6',
+        title: 'Keseimbangan Perekonomian Terbuka',
+        shortTitle: 'Ekonomi 4 Sektor',
+        desc: 'Ekspor, impor, keseimbangan Y = C + I + G + (X − M), neraca perdagangan, anggaran pemerintah, dan multiplier terbuka.',
+        accent: 'sky'
+      }
+    ];
+
+    const DIFFICULTIES = [
+      { id: 'normal', label: 'Normal', color: 'emerald' },
+      { id: 'sulit', label: 'Sulit', color: 'amber' },
+      { id: 'sangat_sulit', label: 'Sangat Sulit', color: 'rose' }
+    ];
+
+    const CHAPTER_SUMMARIES = {
+      bab2: {
+        overview: 'Pendapatan nasional adalah nilai total barang dan jasa akhir yang diproduksi oleh suatu perekonomian dalam satu tahun tertentu. Terdapat tiga pendekatan penghitungan: pengeluaran, produksi (nilai tambah), dan pendapatan.',
+        concepts: [
+          {
+            title: 'PDB (GDP) vs PNB (GNP)',
+            text: 'PDB menghitung produksi di dalam batas wilayah negara (oleh warga negara maupun asing). PNB menghitung produksi oleh faktor produksi milik warga negara (di dalam maupun luar negeri).'
+          },
+          {
+            title: 'Menghindari Penghitungan Ganda',
+            text: 'Dalam pendekatan produksi/produk neto, yang dijumlahkan hanyalah nilai tambah (value added) di setiap tahap produksi—bukan total nilai penjualan kotor.'
+          },
+          {
+            title: 'Pendapatan Pribadi (PI) & Disposebel (Yd)',
+            text: 'PI adalah pendapatan yang benar-benar diterima rumah tangga (termasuk pembayaran pindahan dan bunga pinjaman konsumen/pemerintah, dikurangi laba ditahan, pajak perusahaan, dan iuran pensiun). Yd adalah PI dikurangi pajak individu.'
+          },
+          {
+            title: 'Harga Berlaku vs Harga Tetap (Riil)',
+            text: 'Pertumbuhan ekonomi riil diukur dari perubahan PDB/PNB riil (menggunakan harga tahun dasar) agar kenaikan akibat inflasi tidak mengaburkan pertumbuhan output sebenarnya.'
+          }
+        ],
+        formulas: [
+          { label: 'Pendekatan Pengeluaran (PDB)', expr: 'PDB = C + I + G + (X − M)' },
+          { label: 'Hubungan PNB & PDB', expr: 'PNB = PDB + PFN dari LN' },
+          { label: 'Pendekatan Pendapatan (NI)', expr: 'NI = Upah + Sewa + Bunga Neto + Laba Perusahaan + Pend. Perseorangan' },
+          { label: 'Konversi PNB ke NI', expr: 'NI = PNB − Depresiasi − Pajak Tak Langsung + Subsidi' },
+          { label: 'Pendapatan Pribadi (PI)', expr: 'PI = NI − (Laba Tak Dibagi + Pajak Laba + Iuran Pensiun) + (Transfer + Bunga Konsumen + Bunga Pemerintah)' },
+          { label: 'Pendapatan Disposebel', expr: 'Yd = PI − Pajak Individu  |  Yd = C + S' },
+          { label: 'PNB Riil', expr: 'PNB Riil = (IH tahun dasar / IH tahun n) × PNB Nominal' },
+          { label: 'Pertumbuhan Ekonomi', expr: 'g = ((Riilₜ − Riilₜ₋₁) / Riilₜ₋₁) × 100%' }
+        ],
+        tips: 'Perhatikan tanda negatif pada PFN dari LN! Jika PFN = −50, maka PNB = PDB − 50. Ingat juga bahwa bunga pinjaman konsumen dan pemerintah tidak masuk NI, tetapi masuk kembali saat menghitung PI.'
+      },
+      bab4: {
+        overview: 'Perekonomian dua sektor hanya terdiri dari rumah tangga dan perusahaan (tanpa pemerintah dan luar negeri), sehingga pendapatan nasional (Y) sama dengan pendapatan disposebel (Yd).',
+        concepts: [
+          {
+            title: 'Fungsi Konsumsi & Tabungan',
+            text: 'Konsumsi otonom (a) tetap ada meski Y = 0 (mengorek tabungan/dissaving). Setiap kenaikan pendapatan dibagi ke konsumsi (MPC = b) dan tabungan (MPS = 1 − b).'
+          },
+          {
+            title: 'Syarat Keseimbangan',
+            text: 'Keseimbangan tercapai saat penawaran agregat sama dengan pengeluaran agregat (Y = C + I), atau saat suntikan sama dengan bocoran (I = S).'
+          },
+          {
+            title: 'Proses Multiplier',
+            text: 'Perubahan investasi (ΔI) menaikkan pendapatan nasional (ΔY) beberapa kali lipat karena kenaikan pendapatan kembali memicu putaran konsumsi berikutnya.'
+          },
+          {
+            title: 'Investasi & Nilai Sekarang (NPV)',
+            text: 'Proyek investasi layak dijalankan jika nilai sekarang (NS) dari aliran keuntungan di masa depan lebih besar dari modal awal (M), atau tingkat pengembalian modal (R) > suku bunga (r).'
+          }
+        ],
+        formulas: [
+          { label: 'MPC & MPS', expr: 'MPC = ΔC / ΔYd  |  MPS = ΔS / ΔYd  |  MPC + MPS = 1' },
+          { label: 'APC & APS', expr: 'APC = C / Yd  |  APS = S / Yd  |  APC + APS = 1' },
+          { label: 'Fungsi Konsumsi & Tabungan', expr: 'C = a + bY  |  S = −a + (1 − b)Y' },
+          { label: 'Keseimbangan 2 Sektor', expr: 'Y = (a + I) / (1 − b)   atau   S = I' },
+          { label: 'Multiplier Investasi', expr: 'k = 1 / (1 − MPC) = 1 / MPS  |  ΔY = k × ΔI' },
+          { label: 'Nilai Sekarang (Present Value)', expr: 'NS = Σ Yₜ / (1 + r)ᵗ' }
+        ],
+        tips: 'Saat titik impas (break-even), tabungan S = 0 sehingga C = Y dan APC = 1. Jika diketahui C = a + bY, otomatis fungsi tabungannya adalah S = −a + (1 − b)Y.'
+      },
+      bab5: {
+        overview: 'Dalam perekonomian tiga sektor (tertutup), pemerintah hadir melalui pungutan pajak (T) dan pengeluaran pemerintah (G). Pajak mengurangi pendapatan disposebel sehingga menggeser atau melandaikan fungsi konsumsi.',
+        concepts: [
+          {
+            title: 'Pajak Tetap vs Pajak Proporsional',
+            text: 'Pajak tetap (T = T₀) menggeser kurva konsumsi sejajar ke bawah sebesar b·T₀. Pajak proporsional (T = tY) menurunkan kemiringan (slope) konsumsi menjadi b(1 − t).'
+          },
+          {
+            title: 'Syarat Keseimbangan',
+            text: 'Pendekatan pengeluaran: Y = C + I + G. Pendekatan suntikan-bocoran: I + G = S + T.'
+          },
+          {
+            title: 'Perbandingan Multiplier Fiskal',
+            text: 'Multiplier belanja pemerintah (G) dan investasi (I) selalu lebih besar daripada multiplier pajak (T), karena pajak memengaruhi konsumsi secara tidak langsung melalui pendapatan disposebel.'
+          },
+          {
+            title: 'Jurang Deflasi & Inflasi',
+            text: 'Jika Y keseimbangan < Y full-employment, terjadi pengangguran (jurang deflasi) sehingga perlu kebijakan fiskal ekspansif (naikkan G atau turunkan T). Sebaliknya untuk inflasi.'
+          }
+        ],
+        formulas: [
+          { label: 'Pendapatan Disposebel', expr: 'Yd = Y − T' },
+          { label: 'Konsumsi Setelah Pajak Tetap', expr: 'C = a − bT₀ + bY' },
+          { label: 'Konsumsi Setelah Pajak Proporsional', expr: 'C = a + b(1 − t)Y  |  MPCy = b(1 − t)' },
+          { label: 'Multiplier G & I (Pajak Tetap)', expr: 'kG = 1 / (1 − b)' },
+          { label: 'Multiplier Pajak Tetap', expr: 'kT = −b / (1 − b)' },
+          { label: 'Multiplier G & I (Pajak Proporsional)', expr: 'kG = 1 / (1 − b + bt)' },
+          { label: 'Multiplier Pajak (Pajak Proporsional)', expr: 'kT = −b / (1 − b + bt)' }
+        ],
+        tips: 'Pada sistem pajak proporsional, jangan lupa menghitung ΔY = Yf − Ye terlebih dahulu sebelum mencari ΔG atau ΔT. Ingat juga bahwa balanced budget (ΔG = ΔT pada pajak tetap) memiliki multiplier total = 1.'
+      },
+      bab6: {
+        overview: 'Perekonomian empat sektor (terbuka) memasukkan sektor luar negeri melalui ekspor (X) sebagai suntikan dan impor (M) sebagai bocoran. Karena impor bergantung pada Y (M = mY), multiplier ekonomi terbuka selalu lebih kecil dari ekonomi tertutup.',
+        concepts: [
+          {
+            title: 'Ekspor Otonom & Impor Terpengaruh',
+            text: 'Ekspor (X) diasumsikan otonom (tidak dipengaruhi Y dalam negeri). Impor (M = mY atau M₀ + mY) meningkat seiring kenaikan pendapatan nasional.'
+          },
+          {
+            title: 'Syarat Keseimbangan',
+            text: 'Pendekatan pengeluaran: Y = C + I + G + (X − M). Pendekatan suntikan-bocoran: I + G + X = S + T + M.'
+          },
+          {
+            title: 'Neraca Perdagangan & Anggaran',
+            text: 'Neraca perdagangan = X − M (surplus jika X > M, defisit jika X < M). Saldo anggaran pemerintah = T − G (surplus jika T > G, defisit jika T < G).'
+          },
+          {
+            title: 'Efek Bocoran Impor pada Multiplier',
+            text: 'Tambahan kecenderungan mengimpor (m) memperbesar penyebut multiplier, sehingga setiap tambahan belanja (ΔI, ΔG, atau ΔX) menghasilkan ΔY yang lebih kecil.'
+          }
+        ],
+        formulas: [
+          { label: 'Keseimbangan Ekonomi Terbuka', expr: 'Y = C + I + G + (X − M)' },
+          { label: 'Suntikan = Bocoran', expr: 'I + G + X = S + T + M' },
+          { label: 'Multiplier (Pajak Tetap)', expr: 'k = 1 / (1 − b + m)' },
+          { label: 'Multiplier (Pajak Proporsional)', expr: 'k = 1 / (1 − b(1 − t) + m)' },
+          { label: 'Neraca Perdagangan', expr: 'NX = X − M' },
+          { label: 'Saldo Anggaran Pemerintah', expr: 'BS = T − G' }
+        ],
+        tips: 'Saat mencari nilai keseimbangan di ekonomi terbuka, susun dulu C sebagai fungsi dari Y: C = a + b(Y − T). Lalu masukkan ke persamaan Y = C + I + G + X − M dan kumpulkan semua suku Y di sisi kiri.'
+      }
+    };
+
+    // =========================================================================
+    // HELPER ANGKA & FORMAT
+    // =========================================================================
+    function r2(n) {
+      return Math.round(n * 100) / 100;
+    }
+
+    function fmt(n, decimals = 2) {
+      const val = Number(n);
+      if (Number.isInteger(Math.round(val * 100) / 100)) {
+        return Math.round(val).toLocaleString('id-ID');
+      }
+      return val.toLocaleString('id-ID', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function fmtInt(n) {
+      return Math.round(n).toLocaleString('id-ID');
+    }
+
+    function parseNum(str) {
+      if (typeof str !== 'string') return NaN;
+      let s = str.trim().replace(/\s+/g, '');
+      if (!s) return NaN;
+      // Tangani format Indonesia (1.234,56) vs standar (1234.56)
+      if (s.includes(',') && s.includes('.')) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      } else if (s.includes(',')) {
+        s = s.replace(',', '.');
+      }
+      // Hilangkan karakter non-angka kecuali minus & titik
+      s = s.replace(/[^0-9.\-]/g, '');
+      return parseFloat(s);
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // GENERATOR 600 SOAL CERITA KUANTITATIF (50 / LEVEL / BAB)
+    // =========================================================================
+    function buildAllQuestions() {
+      return {
+        bab2: {
+          normal: genBab2Normal(),
+          sulit: genBab2Sulit(),
+          sangat_sulit: genBab2SangatSulit()
+        },
+        bab4: {
+          normal: genBab4Normal(),
+          sulit: genBab4Sulit(),
+          sangat_sulit: genBab4SangatSulit()
+        },
+        bab5: {
+          normal: genBab5Normal(),
+          sulit: genBab5Sulit(),
+          sangat_sulit: genBab5SangatSulit()
+        },
+        bab6: {
+          normal: genBab6Normal(),
+          sulit: genBab6Sulit(),
+          sangat_sulit: genBab6SangatSulit()
+        }
+      };
+    }
+
+    // ------------------------- BAB 2 -------------------------
+    function genBab2Normal() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const C = 1000 + i * 25;
+          const I = 300 + (i % 7) * 40;
+          const G = 250 + (i % 6) * 35;
+          const X = 400 + (i % 8) * 30;
+          const M = 320 + (i % 5) * 28;
+          const ans = C + I + G + (X - M);
+          qs.push({
+            id: `b2-n-${k}`,
+            topic: 'PDB (Pengeluaran)',
+            question: `Badan Statistik Negara Nusantara mencatat pengeluaran sepanjang tahun lalu (dalam triliun rupiah): konsumsi rumah tangga sebesar Rp${fmtInt(C)}, investasi swasta Rp${fmtInt(I)}, pengeluaran pemerintah Rp${fmtInt(G)}, ekspor barang dan jasa Rp${fmtInt(X)}, serta impor barang dan jasa Rp${fmtInt(M)}. Berapakah Produk Domestik Bruto (PDB) negara tersebut?`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 1,
+            solution: `Gunakan pendekatan pengeluaran:\nPDB = C + I + G + (X − M)\nPDB = ${fmtInt(C)} + ${fmtInt(I)} + ${fmtInt(G)} + (${fmtInt(X)} − ${fmtInt(M)})\nPDB = ${fmtInt(C + I + G)} + (${fmtInt(X - M)}) = ${fmt(ans)} triliun rupiah.`
+          });
+        } else if (t === 1) {
+          const pdb = 1500 + i * 40;
+          const pfn = (i % 2 === 0 ? -1 : 1) * (20 + (i % 9) * 15);
+          const ans = pdb + pfn;
+          const desc = pfn < 0
+            ? `pendapatan faktor yang dibayarkan ke luar negeri melebihi penerimaan sebesar Rp${fmtInt(Math.abs(pfn))} triliun (PFN = ${pfn} triliun)`
+            : `pendapatan faktor neto dari luar negeri (PFN) bernilai positif Rp${fmtInt(pfn)} triliun`;
+          qs.push({
+            id: `b2-n-${k}`,
+            topic: 'PNB dari PDB',
+            question: `Sebuah negara berkembang memiliki Produk Domestik Bruto (PDB) sebesar Rp${fmtInt(pdb)} triliun. Dalam tahun yang sama, ${desc}. Berdasarkan data tersebut, hitunglah Produk Nasional Bruto (PNB) negara itu!`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 1,
+            solution: `Hubungan PNB dan PDB:\nPNB = PDB + PFN dari LN\nPNB = ${fmtInt(pdb)} + (${pfn})\nPNB = ${fmt(ans)} triliun rupiah.`
+          });
+        } else if (t === 2) {
+          const upah = 400 + i * 12;
+          const sewa = 60 + (i % 6) * 15;
+          const bunga = 70 + (i % 5) * 14;
+          const laba = 140 + (i % 7) * 20;
+          const pers = 90 + (i % 4) * 18;
+          const ans = upah + sewa + bunga + laba + pers;
+          qs.push({
+            id: `b2-n-${k}`,
+            topic: 'Pendekatan Pendapatan (NI)',
+            question: `Data pendapatan faktor produksi suatu negara (dalam triliun rupiah) menunjukkan: gaji dan upah Rp${fmtInt(upah)}, pendapatan sewa Rp${fmtInt(sewa)}, bunga neto Rp${fmtInt(bunga)}, keuntungan perusahaan Rp${fmtInt(laba)}, serta pendapatan usaha perseorangan Rp${fmtInt(pers)}. Berapakah Pendapatan Nasional (NI) menurut pendekatan pendapatan?`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 1,
+            solution: `Pendekatan pendapatan (NI):\nNI = Upah + Sewa + Bunga Neto + Laba + Pendapatan Perseorangan\nNI = ${fmtInt(upah)} + ${fmtInt(sewa)} + ${fmtInt(bunga)} + ${fmtInt(laba)} + ${fmtInt(pers)} = ${fmt(ans)} triliun rupiah.`
+          });
+        } else if (t === 3) {
+          const v1 = 50 + (i % 8) * 10;
+          const v2 = v1 + 80 + (i % 5) * 20;
+          const v3 = v2 + 120 + (i % 6) * 25;
+          const v4 = v3 + 90 + (i % 4) * 15;
+          qs.push({
+            id: `b2-n-${k}`,
+            topic: 'Nilai Tambah',
+            question: `Rantai produksi mebel melibatkan 4 usaha (dalam juta rupiah): penebang menjual kayu seharga Rp${v1}, penggergaji menjual papan seharga Rp${v2}, pabrik perabot menjual lemari seharga Rp${v3}, dan toko menjual kepada konsumen akhir seharga Rp${v4}. Berapakah total nilai tambah yang disumbangkan ke pendapatan nasional?`,
+            unit: 'juta rupiah',
+            answer: v4,
+            tolerance: 0.5,
+            solution: `Nilai tambah tiap tahap:\n1. Penebang: ${v1}\n2. Penggergaji: ${v2} − ${v1} = ${v2 - v1}\n3. Pabrik: ${v3} − ${v2} = ${v3 - v2}\n4. Toko: ${v4} − ${v3} = ${v4 - v3}\nTotal nilai tambah = ${v1} + ${v2 - v1} + ${v3 - v2} + ${v4 - v3} = ${v4} juta rupiah (sama dengan harga barang jadi akhir).`
+          });
+        } else {
+          const rPrev = 400 + i * 15;
+          const gTarget = 3 + (i % 6) * 0.5;
+          const rCurr = r2(rPrev * (1 + gTarget / 100));
+          const ans = r2(((rCurr - rPrev) / rPrev) * 100);
+          qs.push({
+            id: `b2-n-${k}`,
+            topic: 'Pertumbuhan Ekonomi',
+            question: `Pada tahun lalu, PDB riil suatu negara tercatat sebesar Rp${fmt(rPrev)} triliun. Tahun ini, karena peningkatan sektor industri dan ekspor, PDB riil meningkat menjadi Rp${fmt(rCurr)} triliun. Berapakah tingkat pertumbuhan ekonomi (dalam persen) yang dicapai tahun ini?`,
+            unit: '%',
+            answer: ans,
+            tolerance: 0.1,
+            solution: `Rumus pertumbuhan ekonomi:\ng = ((PDB riilₜ − PDB riilₜ₋₁) / PDB riilₜ₋₁) × 100%\ng = ((${fmt(rCurr)} − ${fmt(rPrev)}) / ${fmt(rPrev)}) × 100%\ng = ${fmt(ans)}%.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    function genBab2Sulit() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const pnb = 2000 + i * 35;
+          const dep = 110 + (i % 6) * 15;
+          const ptl = 140 + (i % 7) * 18;
+          const sub = 30 + (i % 5) * 10;
+          const ans = pnb - dep - ptl + sub;
+          qs.push({
+            id: `b2-s-${k}`,
+            topic: 'PNB ke Pendapatan Nasional (NI)',
+            question: `Laporan tahunan suatu negara mencatat PNB atas dasar harga pasar sebesar Rp${fmtInt(pnb)} triliun. Diketahui nilai penyusutan barang modal (depresiasi) Rp${fmtInt(dep)} triliun, pajak tak langsung Rp${fmtInt(ptl)} triliun, dan subsidi pemerintah Rp${fmtInt(sub)} triliun. Hitunglah Pendapatan Nasional (NNP pada harga faktor)!`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 1,
+            solution: `Langkah:\nNNP = PNB − Depresiasi = ${fmtInt(pnb)} − ${fmtInt(dep)} = ${fmtInt(pnb - dep)}\nNI = NNP − Pajak Tak Langsung + Subsidi\nNI = ${fmtInt(pnb - dep)} − ${fmtInt(ptl)} + ${fmtInt(sub)} = ${fmt(ans)} triliun rupiah.`
+          });
+        } else if (t === 1) {
+          const nom = 1200 + i * 25;
+          const ihBase = 100;
+          const ihNow = 105 + (i % 12) * 3;
+          const ans = r2((ihBase / ihNow) * nom);
+          qs.push({
+            id: `b2-s-${k}`,
+            topic: 'PNB Riil (Deflasi Harga)',
+            question: `Sebuah negara tidak langsung menghitung PNB atas harga tetap. Tahun ini, PNB atas harga berlaku mencapai Rp${fmtInt(nom)} triliun dengan indeks harga sebesar ${ihNow} (tahun dasar = ${ihBase}). Berapakah nilai PNB riil tahun ini?`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 0.5,
+            solution: `Rumus PNB riil:\nPNB Riil = (IH tahun dasar / IH tahun berjalan) × PNB Nominal\nPNB Riil = (${ihBase} / ${ihNow}) × ${fmtInt(nom)} = ${fmt(ans)} triliun rupiah.`
+          });
+        } else if (t === 2) {
+          const ni = 900 + i * 20;
+          const labaTB = 50 + (i % 5) * 10;
+          const pjkLaba = 45 + (i % 4) * 8;
+          const pensiun = 35 + (i % 6) * 5;
+          const transfer = 60 + (i % 7) * 9;
+          const bKons = 12 + (i % 4) * 3;
+          const bPem = 18 + (i % 5) * 4;
+          const pjkInd = 80 + (i % 6) * 10;
+          const pi = ni - (labaTB + pjkLaba + pensiun) + (transfer + bKons + bPem);
+          const ans = pi - pjkInd;
+          qs.push({
+            id: `b2-s-${k}`,
+            topic: 'NI ke Pendapatan Disposebel',
+            question: `Diketahui Pendapatan Nasional (NI) Rp${ni} triliun, laba tak dibagi Rp${labaTB} triliun, pajak laba perusahaan Rp${pjkLaba} triliun, iuran dana pensiun Rp${pensiun} triliun, pembayaran pindahan Rp${transfer} triliun, bunga pinjaman konsumen Rp${bKons} triliun, bunga pinjaman pemerintah Rp${bPem} triliun, dan pajak pendapatan individu Rp${pjkInd} triliun. Hitunglah Pendapatan Disposebel (Yd)!`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 1,
+            solution: `1. Hitung PI:\nPI = ${ni} − (${labaTB} + ${pjkLaba} + ${pensiun}) + (${transfer} + ${bKons} + ${bPem})\nPI = ${ni} − ${labaTB + pjkLaba + pensiun} + ${transfer + bKons + bPem} = ${pi} triliun.\n2. Hitung Yd:\nYd = PI − Pajak Individu = ${pi} − ${pjkInd} = ${ans} triliun rupiah.`
+          });
+        } else if (t === 3) {
+          const C = 1100 + i * 18;
+          const I = 350 + (i % 6) * 25;
+          const G = 280 + (i % 5) * 20;
+          const X = 420 + (i % 7) * 25;
+          const M = 380 + (i % 5) * 22;
+          const pdb = C + I + G + X - M;
+          qs.push({
+            id: `b2-s-${k}`,
+            topic: 'Mencari Komponen Pengeluaran',
+            question: `PDB suatu negara tercatat sebesar Rp${fmtInt(pdb)} triliun. Jika diketahui konsumsi rumah tangga Rp${fmtInt(C)} triliun, investasi swasta Rp${fmtInt(I)} triliun, pengeluaran pemerintah Rp${fmtInt(G)} triliun, dan impor Rp${fmtInt(M)} triliun, berapakah nilai ekspor (X) negara tersebut?`,
+            unit: 'triliun rupiah',
+            answer: X,
+            tolerance: 1,
+            solution: `Dari PDB = C + I + G + X − M:\nX = PDB − C − I − G + M\nX = ${fmtInt(pdb)} − ${fmtInt(C)} − ${fmtInt(I)} − ${fmtInt(G)} + ${fmtInt(M)} = ${fmtInt(X)} triliun rupiah.`
+          });
+        } else {
+          const pnb1 = 180 + i * 8;
+          const ih1 = 120 + (i % 6) * 5;
+          const pnb2 = Math.round(pnb1 * (1.09 + (i % 5) * 0.01));
+          const ih2 = ih1 + 4 + (i % 5) * 2;
+          const riil2 = (ih1 / ih2) * pnb2;
+          const ans = r2(((riil2 - pnb1) / pnb1) * 100);
+          qs.push({
+            id: `b2-s-${k}`,
+            topic: 'Pertumbuhan Riil Dua Tahap',
+            question: `Pada tahun 2024, PNB harga berlaku suatu negara adalah Rp${pnb1} triliun dengan indeks harga ${ih1}. Pada tahun 2025, PNB harga berlaku naik menjadi Rp${pnb2} triliun sementara indeks harga naik menjadi ${ih2}. Hitunglah tingkat pertumbuhan ekonomi riil tahun 2025 (dalam %)!`,
+            unit: '%',
+            answer: ans,
+            tolerance: 0.15,
+            solution: `1. Deflasikan PNB 2025 ke harga 2024:\nPNB Riil 2025 = (${ih1} / ${ih2}) × ${pnb2} = ${fmt(riil2)} triliun.\n2. Hitung pertumbuhan ekonomi:\ng = ((${fmt(riil2)} − ${pnb1}) / ${pnb1}) × 100% = ${fmt(ans)}%.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    function genBab2SangatSulit() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const C = 900 + i * 15;
+          const I = 280 + (i % 5) * 20;
+          const G = 210 + (i % 4) * 15;
+          const X = 350 + (i % 6) * 20;
+          const M = 300 + (i % 5) * 15;
+          const pfn = -40 - (i % 5) * 10;
+          const dep = 75 + (i % 4) * 10;
+          const ptl = 95 + (i % 6) * 10;
+          const sub = 20 + (i % 4) * 5;
+          const pdb = C + I + G + X - M;
+          const pnb = pdb + pfn;
+          const ni = pnb - dep - ptl + sub;
+          qs.push({
+            id: `b2-ss-${k}`,
+            topic: 'Rantai PDB → PNB → NI',
+            question: `Data ekonomi suatu negara (dalam triliun rupiah): C = ${C}, I = ${I}, G = ${G}, X = ${X}, M = ${M}, PFN dari LN = ${pfn}, depresiasi = ${dep}, pajak tak langsung = ${ptl}, dan subsidi = ${sub}. Tentukan nilai Pendapatan Nasional (NI pada harga faktor)!`,
+            unit: 'triliun rupiah',
+            answer: ni,
+            tolerance: 1,
+            solution: `1. PDB = ${C} + ${I} + ${G} + (${X} − ${M}) = ${pdb}\n2. PNB = PDB + PFN = ${pdb} + (${pfn}) = ${pnb}\n3. NI = PNB − Depresiasi − PTL + Subsidi\nNI = ${pnb} − ${dep} − ${ptl} + ${sub} = ${ni} triliun rupiah.`
+          });
+        } else if (t === 1) {
+          const pnbBase = 1000 + i * 20;
+          const ihBase = 100;
+          const ihNow = 112 + (i % 10) * 2;
+          const gRiil = 4 + (i % 5);
+          const riilNow = pnbBase * (1 + gRiil / 100);
+          const nomNow = r2(riilNow * (ihNow / ihBase));
+          qs.push({
+            id: `b2-ss-${k}`,
+            topic: 'Target PNB Nominal',
+            question: `Pemerintah menargetkan pertumbuhan ekonomi riil sebesar ${gRiil}% dari PNB dasar tahun lalu Rp${pnbBase} triliun. Jika pada tahun ini indeks harga diperkirakan naik dari ${ihBase} menjadi ${ihNow}, berapakah PNB nominal (harga berlaku) yang harus tercapai?`,
+            unit: 'triliun rupiah',
+            answer: nomNow,
+            tolerance: 1.5,
+            solution: `1. Target PNB riil = ${pnbBase} × (1 + ${gRiil}/100) = ${fmt(riilNow)} triliun.\n2. Konversi ke nominal:\nPNB Nominal = PNB Riil × (IH kini / IH dasar)\n= ${fmt(riilNow)} × (${ihNow} / ${ihBase}) = ${fmt(nomNow)} triliun rupiah.`
+          });
+        } else if (t === 2) {
+          const pdbA = 2000 + i * 50;
+          const popA = 50 + (i % 10) * 5;
+          const pdbB = 1800 + i * 40;
+          const popB = 40 + (i % 8) * 5;
+          const capA = pdbA / popA;
+          const capB = pdbB / popB;
+          const ans = r2(Math.abs(capA - capB));
+          qs.push({
+            id: `b2-ss-${k}`,
+            topic: 'Selisih PDB per Kapita',
+            question: `Negara A memiliki PDB sebesar US$${pdbA} miliar dengan jumlah penduduk ${popA} juta jiwa. Negara B memiliki PDB sebesar US$${pdbB} miliar dengan jumlah penduduk ${popB} juta jiwa. Berapakah selisih pendapatan per kapita kedua negara (dalam ribu dolar AS per jiwa)?`,
+            unit: 'ribu US$',
+            answer: ans,
+            tolerance: 0.15,
+            solution: `PDB per kapita A = ${pdbA} / ${popA} = ${fmt(capA)} ribu US$/jiwa.\nPDB per kapita B = ${pdbB} / ${popB} = ${fmt(capB)} ribu US$/jiwa.\nSelisih = |${fmt(capA)} − ${fmt(capB)}| = ${fmt(ans)} ribu US$/jiwa.`
+          });
+        } else if (t === 3) {
+          const saving = 120 + i * 5;
+          const pjkInd = 60 + (i % 6) * 10;
+          const transfer = 40 + (i % 5) * 6;
+          const labaTB = 30 + (i % 4) * 5;
+          const pjkLaba = 25 + (i % 5) * 5;
+          const pensiun = 20 + (i % 4) * 5;
+          const cons = 500 + i * 12;
+          const yd = cons + saving;
+          const pi = yd + pjkInd;
+          const ni = pi - transfer + (labaTB + pjkLaba + pensiun);
+          qs.push({
+            id: `b2-ss-${k}`,
+            topic: 'Rekonstruksi Balik ke NI',
+            question: `Sebuah negara memiliki konsumsi rumah tangga Rp${cons} triliun dan tabungan masyarakat Rp${saving} triliun. Jika pajak pendapatan individu Rp${pjkInd} triliun, pembayaran pindahan Rp${transfer} triliun, laba tak dibagi Rp${labaTB} triliun, pajak laba perusahaan Rp${pjkLaba} triliun, serta iuran pensiun Rp${pensiun} triliun (bunga pinjaman konsumen & pemerintah = 0), hitunglah Pendapatan Nasional (NI)!`,
+            unit: 'triliun rupiah',
+            answer: ni,
+            tolerance: 1,
+            solution: `1. Yd = C + S = ${cons} + ${saving} = ${yd}\n2. PI = Yd + Pajak Individu = ${yd} + ${pjkInd} = ${pi}\n3. NI = PI − Transfer + (Laba Tak Dibagi + Pajak Laba + Iuran Pensiun)\nNI = ${pi} − ${transfer} + ${labaTB + pjkLaba + pensiun} = ${ni} triliun rupiah.`
+          });
+        } else {
+          const p1 = 100;
+          const p2 = 105 + (i % 6) * 2;
+          const p3 = p2 + 4 + (i % 5) * 2;
+          const infl1 = ((p2 - p1) / p1) * 100;
+          const infl2 = ((p3 - p2) / p2) * 100;
+          const ans = r2(infl1 + infl2);
+          qs.push({
+            id: `b2-ss-${k}`,
+            topic: 'Akumulasi Laju Inflasi',
+            question: `Indeks Harga Konsumen (IHK) selama tiga tahun berturut-turut adalah: Tahun Dasar = ${p1}, Tahun Ke-1 = ${p2}, dan Tahun Ke-2 = ${p3}. Berapakah jumlah laju inflasi tahunan Tahun Ke-1 dan Tahun Ke-2 (dalam %, dijumlahkan secara sederhana)?`,
+            unit: '%',
+            answer: ans,
+            tolerance: 0.15,
+            solution: `Inflasi Tahun 1 = ((${p2} − ${p1}) / ${p1}) × 100% = ${fmt(infl1)}%\nInflasi Tahun 2 = ((${p3} − ${p2}) / ${p2}) × 100% = ${fmt(infl2)}%\nJumlah = ${fmt(infl1)} + ${fmt(infl2)} = ${fmt(ans)}%.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    // ------------------------- BAB 4 -------------------------
+    function genBab4Normal() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const a = 60 + (i % 10) * 15;
+          const mpc = [0.6, 0.7, 0.75, 0.8][i % 4];
+          const I = 80 + (i % 8) * 20;
+          const ans = r2((a + I) / (1 - mpc));
+          qs.push({
+            id: `b4-n-${k}`,
+            topic: 'Keseimbangan 2 Sektor',
+            question: `Dalam perekonomian dua sektor, perilaku konsumsi rumah tangga mengikuti fungsi C = ${a} + ${mpc}Y (dalam triliun rupiah). Sementara itu, perusahaan merencanakan investasi otonom sebesar I = ${I} triliun. Tentukan pendapatan nasional keseimbangan (Y)!`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 0.5,
+            solution: `Syarat keseimbangan: Y = C + I\nY = ${a} + ${mpc}Y + ${I}\n${r2(1 - mpc)}Y = ${a + I}\nY = ${a + I} / ${r2(1 - mpc)} = ${fmt(ans)} triliun rupiah.`
+          });
+        } else if (t === 1) {
+          const y1 = 400 + i * 20;
+          const dy = 200;
+          const mpc = [0.6, 0.65, 0.7, 0.75, 0.8][i % 5];
+          const c1 = Math.round(y1 * 0.7 + 50);
+          const dc = r2(dy * mpc);
+          const c2 = c1 + dc;
+          qs.push({
+            id: `b4-n-${k}`,
+            topic: 'Menghitung MPC',
+            question: `Sebuah keluarga di Kota Semarang mengalami kenaikan pendapatan disposebel dari Rp${fmtInt(y1)} ribu menjadi Rp${fmtInt(y1 + dy)} ribu per minggu. Akibatnya, pengeluaran konsumsi meningkat dari Rp${fmtInt(c1)} ribu menjadi Rp${fmt(c2)} ribu. Berapakah kecondongan mengkonsumsi marjinal (MPC) keluarga tersebut?`,
+            unit: '',
+            answer: mpc,
+            tolerance: 0.01,
+            solution: `MPC = ΔC / ΔYd\nΔC = ${fmt(c2)} − ${fmtInt(c1)} = ${fmt(dc)}\nΔYd = ${fmtInt(y1 + dy)} − ${fmtInt(y1)} = ${dy}\nMPC = ${fmt(dc)} / ${dy} = ${mpc}.`
+          });
+        } else if (t === 2) {
+          const a = 90 + (i % 9) * 15;
+          const mpc = [0.6, 0.7, 0.75, 0.8][i % 4];
+          const mps = r2(1 - mpc);
+          const ans = r2(a / mps);
+          qs.push({
+            id: `b4-n-${k}`,
+            topic: 'Titik Impas (S = 0)',
+            question: `Jika fungsi konsumsi agregat rumah tangga adalah C = ${a} + ${mpc}Y (triliun rupiah), pada tingkat pendapatan nasional berapakah tabungan rumah tangga sama dengan nol (S = 0)?`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 0.5,
+            solution: `Fungsi tabungan: S = −${a} + ${mps}Y\nSaat S = 0:\n0 = −${a} + ${mps}Y\nY = ${a} / ${mps} = ${fmt(ans)} triliun rupiah.`
+          });
+        } else if (t === 3) {
+          const mpc = [0.5, 0.6, 0.75, 0.8][i % 4];
+          const dI = 15 + (i % 10) * 5;
+          const mult = r2(1 / (1 - mpc));
+          const ans = r2(mult * dI);
+          qs.push({
+            id: `b4-n-${k}`,
+            topic: 'Multiplier Investasi',
+            question: `Di suatu perekonomian dua sektor dengan MPC = ${mpc}, optimisme bisnis mendorong perusahaan menambah investasi sebesar ΔI = Rp${dI} triliun. Berapakah pertambahan pendapatan nasional (ΔY) yang tercipta?`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 0.5,
+            solution: `Multiplier (k) = 1 / (1 − MPC) = 1 / ${r2(1 - mpc)} = ${fmt(mult)}\nΔY = k × ΔI = ${fmt(mult)} × ${dI} = ${fmt(ans)} triliun rupiah.`
+          });
+        } else {
+          const mps = [0.2, 0.25, 0.3, 0.4][i % 4];
+          const a = 50 + (i % 8) * 20;
+          const Y = 800 + i * 25;
+          const I = r2(-a + mps * Y);
+          qs.push({
+            id: `b4-n-${k}`,
+            topic: 'Mencari Investasi (S = I)',
+            question: `Dalam ekonomi dua sektor, fungsi tabungan adalah S = −${a} + ${mps}Y. Apabila keseimbangan pendapatan nasional tercapai pada Y = Rp${Y} triliun, berapakah besarnya investasi perusahaan (I)?`,
+            unit: 'triliun rupiah',
+            answer: I,
+            tolerance: 0.5,
+            solution: `Dalam keseimbangan 2 sektor, I = S:\nI = −${a} + ${mps}(${Y})\nI = −${a} + ${fmt(mps * Y)} = ${fmt(I)} triliun rupiah.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    function genBab4Sulit() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const a = 80 + (i % 8) * 15;
+          const mpc = [0.6, 0.75, 0.8][i % 3];
+          const I1 = 100 + (i % 6) * 20;
+          const dI = 20 + (i % 5) * 10;
+          const yNew = r2((a + I1 + dI) / (1 - mpc));
+          qs.push({
+            id: `b4-s-${k}`,
+            topic: 'Keseimbangan Baru Setelah ΔI',
+            question: `Fungsi konsumsi suatu negara adalah C = ${a} + ${mpc}Y dengan investasi awal I = ${I1} triliun. Jika perkembangan teknologi meningkatkan investasi sebesar ΔI = ${dI} triliun, berapakah pendapatan nasional keseimbangan yang baru?`,
+            unit: 'triliun rupiah',
+            answer: yNew,
+            tolerance: 0.5,
+            solution: `1. Investasi baru: I₁ = ${I1} + ${dI} = ${I1 + dI}\n2. Keseimbangan baru:\nY₁ = (${a} + ${I1 + dI}) / (1 − ${mpc}) = ${a + I1 + dI} / ${r2(1 - mpc)} = ${fmt(yNew)} triliun rupiah.`
+          });
+        } else if (t === 1) {
+          const a = 100 + (i % 7) * 20;
+          const mps = [0.2, 0.25, 0.4][i % 3];
+          const I = 150 + (i % 5) * 25;
+          const dS = 15 + (i % 4) * 5;
+          const yOld = (a + I) / mps;
+          const yNew = (a - dS + I) / mps;
+          const diff = r2(yOld - yNew);
+          qs.push({
+            id: `b4-s-${k}`,
+            topic: 'Paradoks Berhemat',
+            question: `Fungsi tabungan awal adalah S = −${a} + ${mps}Y dengan investasi tetap I = ${I} triliun. Karena masyarakat menjadi lebih berhemat, tabungan naik sebesar ΔS = ${dS} triliun pada setiap tingkat pendapatan (fungsi baru S₁ = −${a - dS} + ${mps}Y). Berapakah penurunan pendapatan nasional yang terjadi?`,
+            unit: 'triliun rupiah',
+            answer: diff,
+            tolerance: 0.5,
+            solution: `Keseimbangan awal: Y₀ = (${a} + ${I}) / ${mps} = ${fmt(yOld)}\nKeseimbangan baru: Y₁ = (${a - dS} + ${I}) / ${mps} = ${fmt(yNew)}\nPenurunan pendapatan nasional = ${fmt(yOld)} − ${fmt(yNew)} = ${fmt(diff)} triliun rupiah.`
+          });
+        } else if (t === 2) {
+          const mpc = [0.6, 0.75, 0.8][i % 3];
+          const y0 = 600 + i * 15;
+          const yTarget = y0 + 120 + (i % 5) * 30;
+          const dI = r2((yTarget - y0) * (1 - mpc));
+          qs.push({
+            id: `b4-s-${k}`,
+            topic: 'Target Investasi',
+            question: `Pada ekonomi dua sektor dengan MPC = ${mpc}, pendapatan nasional keseimbangan saat ini adalah Rp${y0} triliun. Agar pendapatan nasional meningkat menjadi Rp${yTarget} triliun, berapa besar tambahan investasi (ΔI) yang diperlukan?`,
+            unit: 'triliun rupiah',
+            answer: dI,
+            tolerance: 0.5,
+            solution: `ΔY = ${yTarget} − ${y0} = ${yTarget - y0}\nΔY = ΔI / (1 − MPC)  →  ΔI = ΔY × (1 − MPC)\nΔI = ${yTarget - y0} × ${r2(1 - mpc)} = ${fmt(dI)} triliun rupiah.`
+          });
+        } else if (t === 3) {
+          const y = 500 + i * 25;
+          const c = 100 + r2(0.75 * y);
+          const apc = r2(c / y);
+          qs.push({
+            id: `b4-s-${k}`,
+            topic: 'APC pada Tingkat Pendapatan',
+            question: `Diketahui fungsi konsumsi rumah tangga C = 100 + 0,75Y. Ketika pendapatan nasional mencapai Rp${y} triliun, berapakah nilai kecondongan mengkonsumsi rata-rata (APC)?`,
+            unit: '',
+            answer: apc,
+            tolerance: 0.01,
+            solution: `C = 100 + 0,75(${y}) = ${fmt(c)}\nAPC = C / Y = ${fmt(c)} / ${y} = ${fmt(apc)}.`
+          });
+        } else {
+          const rPct = [5, 8, 10][i % 3];
+          const y1 = 100 + (i % 6) * 20;
+          const y2 = 120 + (i % 5) * 25;
+          const r = rPct / 100;
+          const ns = r2(y1 / (1 + r) + y2 / Math.pow(1 + r, 2));
+          qs.push({
+            id: `b4-s-${k}`,
+            topic: 'Nilai Sekarang (NPV) 2 Tahun',
+            question: `Sebuah perusahaan mempertimbangkan pembelian mesin baru yang diproyeksikan menghasilkan keuntungan neto Rp${y1} juta pada akhir tahun ke-1 dan Rp${y2} juta pada akhir tahun ke-2. Jika suku bunga bank adalah ${rPct}% per tahun, berapakah nilai sekarang (NS) dari total keuntungan tersebut?`,
+            unit: 'juta rupiah',
+            answer: ns,
+            tolerance: 0.5,
+            solution: `NS = Y₁/(1+r) + Y₂/(1+r)²\nNS = ${y1}/(1+${r}) + ${y2}/(1+${r})²\nNS = ${fmt(y1 / (1 + r))} + ${fmt(y2 / Math.pow(1 + r, 2))} = ${fmt(ns)} juta rupiah.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    function genBab4SangatSulit() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const rPct = [6, 8, 10, 12][i % 4];
+          const r = rPct / 100;
+          const modal = 250 + (i % 5) * 25;
+          const cf1 = 100 + (i % 4) * 15;
+          const cf2 = 120 + (i % 5) * 15;
+          const cf3 = 140 + (i % 4) * 20;
+          const ns = cf1 / (1 + r) + cf2 / Math.pow(1 + r, 2) + cf3 / Math.pow(1 + r, 3);
+          const npv = r2(ns - modal);
+          qs.push({
+            id: `b4-ss-${k}`,
+            topic: 'Net Present Value (3 Tahun)',
+            question: `Sebuah proyek pabrik membutuhkan modal awal Rp${modal} juta dengan suku bunga ${rPct}% per tahun. Keuntungan neto yang diramalkan berturut-turut: Tahun ke-1 Rp${cf1} juta, Tahun ke-2 Rp${cf2} juta, dan Tahun ke-3 Rp${cf3} juta. Hitunglah selisih Nilai Sekarang keuntungan terhadap modal awal (NS − M)!`,
+            unit: 'juta rupiah',
+            answer: npv,
+            tolerance: 0.6,
+            solution: `NS = ${cf1}/(1+${r}) + ${cf2}/(1+${r})² + ${cf3}/(1+${r})³ = ${fmt(ns)}\nNS − M = ${fmt(ns)} − ${modal} = ${fmt(npv)} juta rupiah.`
+          });
+        } else if (t === 1) {
+          const mpc = [0.6, 0.75, 0.8][i % 3];
+          const dI = 20 + (i % 6) * 5;
+          const dY = dI / (1 - mpc);
+          const dC = r2(mpc * dY);
+          qs.push({
+            id: `b4-ss-${k}`,
+            topic: 'Total ΔC dari Multiplier',
+            question: `Dalam proses multiplier ekonomi dua sektor dengan MPC = ${mpc}, tambahan investasi sebesar ΔI = Rp${dI} triliun memicu rangkaian kenaikan pendapatan dan konsumsi hingga keseimbangan baru tercapai. Berapakah total pertambahan konsumsi rumah tangga (ΔC) pada akhir proses multiplier?`,
+            unit: 'triliun rupiah',
+            answer: dC,
+            tolerance: 0.5,
+            solution: `1. ΔY = (1 / (1 − ${mpc})) × ${dI} = ${fmt(dY)} triliun.\n2. ΔC = MPC × ΔY = ${mpc} × ${fmt(dY)} = ${fmt(dC)} triliun rupiah.`
+          });
+        } else if (t === 2) {
+          const y1 = 200 + i * 10;
+          const y2 = y1 + 200;
+          const mpc = [0.65, 0.7, 0.75, 0.8][i % 4];
+          const a = 80 + (i % 6) * 10;
+          const c1 = r2(a + mpc * y1);
+          const c2 = r2(a + mpc * y2);
+          const I = 150 + (i % 5) * 20;
+          const yEq = r2((a + I) / (1 - mpc));
+          qs.push({
+            id: `b4-ss-${k}`,
+            topic: 'Bentuk Fungsi C → Cari Y Keseimbangan',
+            question: `Saat pendapatan nasional Rp${y1} triliun, konsumsi rumah tangga sebesar Rp${fmt(c1)} triliun. Ketika pendapatan naik menjadi Rp${y2} triliun, konsumsi naik menjadi Rp${fmt(c2)} triliun. Jika investasi perusahaan otonom I = Rp${I} triliun, tentukan pendapatan nasional keseimbangan (Y)!`,
+            unit: 'triliun rupiah',
+            answer: yEq,
+            tolerance: 1,
+            solution: `1. MPC = (${fmt(c2)} − ${fmt(c1)}) / (${y2} − ${y1}) = ${mpc}\n2. a = C₁ − MPC·Y₁ = ${fmt(c1)} − ${mpc}(${y1}) = ${a}\n3. Y = (a + I) / (1 − MPC) = (${a} + ${I}) / ${r2(1 - mpc)} = ${fmt(yEq)} triliun rupiah.`
+          });
+        } else if (t === 3) {
+          const a = 60 + (i % 6) * 10;
+          const b = 0.7;
+          const i0 = 80 + (i % 5) * 10;
+          const m = 0.1;
+          const yEq = r2((a + i0) / (1 - b - m));
+          qs.push({
+            id: `b4-ss-${k}`,
+            topic: 'Investasi Terpengaruh (Induced)',
+            question: `Jika konsumsi C = ${a} + ${b}Y dan fungsi investasi terpengaruh mengikuti I = ${i0} + ${m}Y (dalam triliun rupiah), berapakah tingkat pendapatan nasional keseimbangan (Y)?`,
+            unit: 'triliun rupiah',
+            answer: yEq,
+            tolerance: 0.5,
+            solution: `Y = C + I\nY = (${a} + ${b}Y) + (${i0} + ${m}Y)\nY − ${r2(b + m)}Y = ${a + i0}\n${r2(1 - b - m)}Y = ${a + i0}\nY = ${fmt(yEq)} triliun rupiah.`
+          });
+        } else {
+          const y = 1000 + i * 20;
+          const a = 120 + (i % 5) * 20;
+          const mpc = [0.6, 0.7, 0.75, 0.8][i % 4];
+          const s = r2(-a + (1 - mpc) * y);
+          const aps = r2(s / y);
+          qs.push({
+            id: `b4-ss-${k}`,
+            topic: 'APS pada Pendapatan Tinggi',
+            question: `Diketahui fungsi konsumsi suatu perekonomian adalah C = ${a} + ${mpc}Y. Apabila pendapatan nasional berada pada tingkat Rp${y} triliun, berapakah nilai kecondongan menabung rata-rata (APS)?`,
+            unit: '',
+            answer: aps,
+            tolerance: 0.01,
+            solution: `S = −${a} + ${r2(1 - mpc)}Y = −${a} + ${r2(1 - mpc)}(${y}) = ${fmt(s)}\nAPS = S / Y = ${fmt(s)} / ${y} = ${fmt(aps)}.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    // ------------------------- BAB 5 -------------------------
+    function genBab5Normal() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const a = 60 + (i % 8) * 15;
+          const b = [0.6, 0.75, 0.8][i % 3];
+          const T = 40 + (i % 6) * 10;
+          const I = 100 + (i % 7) * 20;
+          const G = 80 + (i % 5) * 15;
+          const yEq = r2((a - b * T + I + G) / (1 - b));
+          qs.push({
+            id: `b5-n-${k}`,
+            topic: 'Keseimbangan Pajak Tetap',
+            question: `Sebuah perekonomian tertutup memiliki fungsi konsumsi C = ${a} + ${b}Yd, pajak tetap T = ${T} triliun, investasi swasta I = ${I} triliun, dan pengeluaran pemerintah G = ${G} triliun. Hitunglah pendapatan nasional keseimbangan (Y)!`,
+            unit: 'triliun rupiah',
+            answer: yEq,
+            tolerance: 0.5,
+            solution: `C = ${a} + ${b}(Y − ${T}) = ${r2(a - b * T)} + ${b}Y\nY = C + I + G = ${r2(a - b * T)} + ${b}Y + ${I} + ${G}\n${r2(1 - b)}Y = ${r2(a - b * T + I + G)}\nY = ${fmt(yEq)} triliun rupiah.`
+          });
+        } else if (t === 1) {
+          const b = [0.6, 0.75, 0.8][i % 3];
+          const dG = 15 + (i % 8) * 5;
+          const ans = r2((1 / (1 - b)) * dG);
+          qs.push({
+            id: `b5-n-${k}`,
+            topic: 'Multiplier Belanja Pemerintah',
+            question: `Dalam sistem pajak tetap dengan MPC = ${b}, pemerintah meningkatkan pengeluaran pembangunan infrastruktur sebesar ΔG = Rp${dG} triliun. Berapakah pertambahan pendapatan nasional (ΔY)?`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 0.5,
+            solution: `kG = 1 / (1 − ${b}) = ${fmt(1 / (1 - b))}\nΔY = kG × ΔG = ${fmt(1 / (1 - b))} × ${dG} = ${fmt(ans)} triliun rupiah.`
+          });
+        } else if (t === 2) {
+          const b = [0.6, 0.75, 0.8][i % 3];
+          const dT = 20 + (i % 7) * 5;
+          const ans = r2((b / (1 - b)) * dT);
+          qs.push({
+            id: `b5-n-${k}`,
+            topic: 'Multiplier Pajak Tetap',
+            question: `Untuk merangsang daya beli masyarakat dalam sistem pajak tetap (MPC = ${b}), pemerintah memangkas pajak sebesar ΔT = Rp${dT} triliun. Berapakah kenaikan pendapatan nasional (ΔY) akibat kebijakan tersebut?`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 0.5,
+            solution: `kT = −b / (1 − b) = −${b} / ${r2(1 - b)} = −${fmt(b / (1 - b))}\nPenurunan pajak menaikkan Y sebesar: ΔY = ${fmt(b / (1 - b))} × ${dT} = ${fmt(ans)} triliun rupiah.`
+          });
+        } else if (t === 3) {
+          const b = [0.6, 0.7, 0.75, 0.8][i % 4];
+          const tx = [0.1, 0.2, 0.25][i % 3];
+          const mpcy = r2(b * (1 - tx));
+          qs.push({
+            id: `b5-n-${k}`,
+            topic: 'MPCy Pajak Proporsional',
+            question: `Jika kecondongan mengkonsumsi marjinal terhadap pendapatan disposebel adalah MPC = ${b} dan pemerintah mengenakan pajak proporsional sebesar ${tx * 100}% (T = ${tx}Y), berapakah nilai MPC terhadap pendapatan nasional (MPCy)?`,
+            unit: '',
+            answer: mpcy,
+            tolerance: 0.01,
+            solution: `MPCy = b × (1 − t)\nMPCy = ${b} × (1 − ${tx}) = ${b} × ${r2(1 - tx)} = ${fmt(mpcy)}.`
+          });
+        } else {
+          const a = 90 + (i % 7) * 15;
+          const b = [0.6, 0.75, 0.8][i % 3];
+          const tx = 0.2;
+          const I = 150 + (i % 6) * 20;
+          const G = 120 + (i % 5) * 20;
+          const yEq = r2((a + I + G) / (1 - b * (1 - tx)));
+          qs.push({
+            id: `b5-n-${k}`,
+            topic: 'Keseimbangan Pajak Proporsional',
+            question: `Diketahui perekonomian tertutup dengan C = ${a} + ${b}Yd, pajak proporsional T = ${tx}Y, investasi I = ${I} triliun, dan belanja pemerintah G = ${G} triliun. Hitunglah pendapatan nasional keseimbangan (Y)!`,
+            unit: 'triliun rupiah',
+            answer: yEq,
+            tolerance: 0.6,
+            solution: `C = ${a} + ${b}(1 − ${tx})Y = ${a} + ${r2(b * (1 - tx))}Y\nY = ${a + I + G} + ${r2(b * (1 - tx))}Y\n${r2(1 - b * (1 - tx))}Y = ${a + I + G}\nY = ${fmt(yEq)} triliun rupiah.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    function genBab5Sulit() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const b = [0.75, 0.8][i % 2];
+          const tx = [0.1, 0.2, 0.25][i % 3];
+          const dG = 20 + (i % 6) * 10;
+          const mult = 1 / (1 - b + b * tx);
+          const ans = r2(mult * dG);
+          qs.push({
+            id: `b5-s-${k}`,
+            topic: 'Multiplier G (Pajak Proporsional)',
+            question: `Dalam perekonomian tiga sektor dengan sistem pajak proporsional T = ${tx}Y dan MPC = ${b}, pemerintah menambah pengeluaran sebesar ΔG = Rp${dG} triliun. Berapakah pertambahan pendapatan nasional (ΔY) yang terjadi?`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 0.5,
+            solution: `kG = 1 / (1 − b + bt) = 1 / (1 − ${b} + ${b}×${tx}) = 1 / ${r2(1 - b + b * tx)} = ${fmt(mult)}\nΔY = ${fmt(mult)} × ${dG} = ${fmt(ans)} triliun rupiah.`
+          });
+        } else if (t === 1) {
+          const b = 0.75;
+          const tx = 0.2;
+          const gap = 50 + (i % 8) * 15;
+          const dG = r2(gap * (1 - b + b * tx));
+          qs.push({
+            id: `b5-s-${k}`,
+            topic: 'Kebijakan Fiskal Atasi Pengangguran',
+            question: `Pendapatan nasional aktual berada Rp${gap} triliun di bawah pendapatan full-employment. Jika MPC = ${b} dan pajak proporsional T = ${tx}Y, berapa besar tambahan pengeluaran pemerintah (ΔG) yang diperlukan untuk menutup jurang tersebut?`,
+            unit: 'triliun rupiah',
+            answer: dG,
+            tolerance: 0.5,
+            solution: `kG = 1 / (1 − ${b} + ${b}×${tx}) = 1 / 0,4 = 2,5\nΔY = 2,5 × ΔG  →  ΔG = ${gap} / 2,5 = ${fmt(dG)} triliun rupiah.`
+          });
+        } else if (t === 2) {
+          const b = 0.75;
+          const tx = 0.2;
+          const gap = 45 + (i % 7) * 15;
+          const dT = r2((gap * (1 - b + b * tx)) / b);
+          qs.push({
+            id: `b5-s-${k}`,
+            topic: 'Pemotongan Pajak (Proporsional)',
+            question: `Dengan MPC = ${b} dan sistem pajak proporsional T = ${tx}Y, perekonomian membutuhkan kenaikan pendapatan nasional sebesar Rp${gap} triliun. Jika hanya pajak yang diturunkan (ΔT), berapa besar pengurangan pajak yang dibutuhkan?`,
+            unit: 'triliun rupiah',
+            answer: dT,
+            tolerance: 0.5,
+            solution: `kT = b / (1 − b + bt) = 0,75 / 0,4 = 1,875\nΔT = ${gap} / 1,875 = ${fmt(dT)} triliun rupiah.`
+          });
+        } else if (t === 3) {
+          const a = 80 + (i % 6) * 15;
+          const b = 0.75;
+          const tx = 0.2;
+          const I = 140 + (i % 5) * 20;
+          const G = 200 + (i % 6) * 25;
+          const yEq = (a + I + G) / (1 - b * (1 - tx));
+          const T = tx * yEq;
+          const bs = r2(T - G);
+          qs.push({
+            id: `b5-s-${k}`,
+            topic: 'Saldo Anggaran (T − G)',
+            question: `Pada ekonomi tertutup berlaku C = ${a} + ${b}Yd, T = ${tx}Y, I = ${I} triliun, dan G = ${G} triliun. Hitunglah saldo anggaran pemerintah (T − G) pada tingkat pendapatan keseimbangan! (Negatif berarti defisit)`,
+            unit: 'triliun rupiah',
+            answer: bs,
+            tolerance: 0.6,
+            solution: `1. Y = (${a} + ${I} + ${G}) / (1 − 0,6) = ${a + I + G} / 0,4 = ${fmt(yEq)}\n2. T = 0,2 × ${fmt(yEq)} = ${fmt(T)}\n3. Saldo Anggaran = T − G = ${fmt(T)} − ${G} = ${fmt(bs)} triliun rupiah.`
+          });
+        } else {
+          const dBG = 25 + (i % 8) * 10;
+          qs.push({
+            id: `b5-s-${k}`,
+            topic: 'Anggaran Seimbang (Balanced Budget)',
+            question: `Dalam sistem pajak tetap dengan MPC = 0,8, pemerintah menaikkan belanja negara sekaligus menaikkan pajak dengan jumlah yang sama, yaitu ΔG = ΔT = Rp${dBG} triliun. Berapakah pertambahan pendapatan nasional (ΔY)?`,
+            unit: 'triliun rupiah',
+            answer: dBG,
+            tolerance: 0.1,
+            solution: `Pada pajak tetap, multiplier anggaran seimbang = kG + kT = 1/(1−b) − b/(1−b) = 1.\nMaka ΔY = 1 × ${dBG} = ${dBG} triliun rupiah.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    function genBab5SangatSulit() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const b = 0.75;
+          const tx = 0.2;
+          const gap = 80 + (i % 6) * 20;
+          const dG = 10 + (i % 4) * 5;
+          const dyFromG = dG / (1 - b + b * tx);
+          const rem = gap - dyFromG;
+          const dT = r2((rem * (1 - b + b * tx)) / b);
+          qs.push({
+            id: `b5-ss-${k}`,
+            topic: 'Kombinasi Fiskal (ΔG & ΔT)',
+            question: `Jurang pendapatan untuk mencapai full-employment adalah Rp${gap} triliun (MPC = ${b}, T = ${tx}Y). Pemerintah menaikkan belanja negara sebesar ΔG = Rp${dG} triliun, lalu menutup sisa jurang dengan menurunkan pajak. Berapakah besar penurunan pajak (ΔT) yang diperlukan?`,
+            unit: 'triliun rupiah',
+            answer: dT,
+            tolerance: 0.6,
+            solution: `1. ΔY dari ΔG = 2,5 × ${dG} = ${fmt(dyFromG)} triliun.\n2. Sisa jurang = ${gap} − ${fmt(dyFromG)} = ${fmt(rem)} triliun.\n3. ΔT = ${fmt(rem)} / 1,875 = ${fmt(dT)} triliun rupiah.`
+          });
+        } else if (t === 1) {
+          const b = [0.75, 0.8][i % 2];
+          const tx = 0.2;
+          const dI = 20 + (i % 5) * 10;
+          const dyTetap = dI / (1 - b);
+          const dyProp = dI / (1 - b + b * tx);
+          const diff = r2(dyTetap - dyProp);
+          qs.push({
+            id: `b5-ss-${k}`,
+            topic: 'Selisih ΔY Pajak Tetap vs Proporsional',
+            question: `Negara X memiliki MPC = ${b}. Kenaikan investasi ΔI = Rp${dI} triliun terjadi pada dua skenario: (1) sistem pajak tetap, dan (2) sistem pajak proporsional T = ${tx}Y. Berapakah selisih pertambahan pendapatan nasional (ΔY) di antara kedua skenario tersebut?`,
+            unit: 'triliun rupiah',
+            answer: diff,
+            tolerance: 0.5,
+            solution: `ΔY (pajak tetap) = ${dI} / ${r2(1 - b)} = ${fmt(dyTetap)}\nΔY (proporsional) = ${dI} / ${r2(1 - b + b * tx)} = ${fmt(dyProp)}\nSelisih = ${fmt(dyTetap)} − ${fmt(dyProp)} = ${fmt(diff)} triliun rupiah.`
+          });
+        } else if (t === 2) {
+          const a = 100 + (i % 5) * 20;
+          const b = 0.8;
+          const tx = 0.25;
+          const I = 150 + (i % 4) * 25;
+          const G = 200 + (i % 5) * 20;
+          const yEq = (a + I + G) / (1 - b * (1 - tx));
+          const yf = yEq + 100 + (i % 4) * 25;
+          const dG = r2((yf - yEq) * (1 - b * (1 - tx)));
+          qs.push({
+            id: `b5-ss-${k}`,
+            topic: 'Menutup Jurang ke Y Full-Employment',
+            question: `Diketahui C = ${a} + ${b}Yd, T = ${tx}Y, I = ${I}, dan G = ${G} (triliun). Apabila tingkat kesempatan kerja penuh berada pada Yf = Rp${fmtInt(yf)} triliun, berapakah tambahan belanja pemerintah (ΔG) untuk mencapainya?`,
+            unit: 'triliun rupiah',
+            answer: dG,
+            tolerance: 0.6,
+            solution: `1. Y awal = (${a + I + G}) / 0,4 = ${fmt(yEq)}\n2. ΔY = ${fmtInt(yf)} − ${fmt(yEq)} = ${fmt(yf - yEq)}\n3. ΔG = ΔY × 0,4 = ${fmt(dG)} triliun rupiah.`
+          });
+        } else if (t === 3) {
+          const mpc = [0.75, 0.8][i % 2];
+          const tx = [0.1, 0.2, 0.25][i % 3];
+          const mpsy = r2((1 - mpc) * (1 - tx));
+          qs.push({
+            id: `b5-ss-${k}`,
+            topic: 'MPSy Pajak Proporsional',
+            question: `Pada sistem pajak proporsional dengan tarif t = ${tx * 100}% dan MPC pendapatan disposebel = ${mpc}, berapakah kecondongan menabung marjinal terhadap pendapatan nasional (MPSy)?`,
+            unit: '',
+            answer: mpsy,
+            tolerance: 0.01,
+            solution: `MPSy = (1 − b)(1 − t) = (1 − ${mpc})(1 − ${tx}) = ${r2(1 - mpc)} × ${r2(1 - tx)} = ${fmt(mpsy)}.`
+          });
+        } else {
+          const b = 0.75;
+          const T = 40 + (i % 6) * 10;
+          const dS = r2(-(1 - b) * T);
+          qs.push({
+            id: `b5-ss-${k}`,
+            topic: 'Efek Pajak ke Tabungan',
+            question: `Sebelum ada pajak, MPC = ${b}. Ketika pemerintah mulai memungut pajak tetap sebesar Rp${T} triliun, berapakah perubahan tabungan rumah tangga (ΔS) pada setiap tingkat pendapatan? (Gunakan tanda minus jika berkurang)`,
+            unit: 'triliun rupiah',
+            answer: dS,
+            tolerance: 0.2,
+            solution: `MPS = 1 − ${b} = ${r2(1 - b)}\nΔS = −MPS × T = −${r2(1 - b)} × ${T} = ${fmt(dS)} triliun rupiah.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    // ------------------------- BAB 6 -------------------------
+    function genBab6Normal() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const a = 100 + (i % 8) * 50;
+          const b = [0.75, 0.8][i % 2];
+          const tx = 0.25;
+          const m = [0.1, 0.15, 0.2][i % 3];
+          const I = 200 + (i % 6) * 50;
+          const G = 300 + (i % 5) * 50;
+          const X = 400 + (i % 4) * 50;
+          const yEq = r2((a + I + G + X) / (1 - b * (1 - tx) + m));
+          qs.push({
+            id: `b6-n-${k}`,
+            topic: 'Keseimbangan 4 Sektor (Proporsional)',
+            question: `Dalam ekonomi terbuka diketahui: C = ${a} + ${b}Yd, pajak T = ${tx}Y, investasi I = ${I}, belanja pemerintah G = ${G}, ekspor X = ${X}, dan impor M = ${m}Y (triliun rupiah). Hitunglah pendapatan nasional keseimbangan (Y)!`,
+            unit: 'triliun rupiah',
+            answer: yEq,
+            tolerance: 1,
+            solution: `Y = C + I + G + X − M\nY = ${a + I + G + X} + ${r2(b * (1 - tx))}Y − ${m}Y\n${r2(1 - b * (1 - tx) + m)}Y = ${a + I + G + X}\nY = ${fmt(yEq)} triliun rupiah.`
+          });
+        } else if (t === 1) {
+          const b = [0.7, 0.75, 0.8][i % 3];
+          const m = [0.1, 0.15, 0.2][i % 3];
+          const mult = r2(1 / (1 - b + m));
+          qs.push({
+            id: `b6-n-${k}`,
+            topic: 'Multiplier Terbuka (Pajak Tetap)',
+            question: `Sebuah perekonomian terbuka dengan sistem pajak tetap memiliki MPC = ${b} dan kecenderungan mengimpor marjinal m = ${m}. Berapakah nilai multiplier perekonomian tersebut?`,
+            unit: '',
+            answer: mult,
+            tolerance: 0.02,
+            solution: `k = 1 / (1 − b + m) = 1 / (1 − ${b} + ${m}) = 1 / ${r2(1 - b + m)} = ${fmt(mult)}.`
+          });
+        } else if (t === 2) {
+          const b = [0.75, 0.8][i % 2];
+          const tx = [0.2, 0.25][i % 2];
+          const m = [0.1, 0.15, 0.2][i % 3];
+          const mult = r2(1 / (1 - b * (1 - tx) + m));
+          qs.push({
+            id: `b6-n-${k}`,
+            topic: 'Multiplier Terbuka (Proporsional)',
+            question: `Hitunglah nilai multiplier ekonomi terbuka apabila diketahui MPC = ${b}, pajak proporsional T = ${tx}Y, dan fungsi impor M = ${m}Y!`,
+            unit: '',
+            answer: mult,
+            tolerance: 0.02,
+            solution: `k = 1 / (1 − b(1 − t) + m)\nk = 1 / (1 − ${r2(b * (1 - tx))} + ${m}) = 1 / ${r2(1 - b * (1 - tx) + m)} = ${fmt(mult)}.`
+          });
+        } else if (t === 3) {
+          const X = 500 + (i % 7) * 50;
+          const m = [0.1, 0.12, 0.15][i % 3];
+          const Y = 3000 + i * 100;
+          const M = m * Y;
+          const nx = r2(X - M);
+          qs.push({
+            id: `b6-n-${k}`,
+            topic: 'Neraca Perdagangan (X − M)',
+            question: `Suatu negara mengekspor komoditas senilai Rp${X} triliun, sedangkan fungsi impornya adalah M = ${m}Y. Pada tingkat pendapatan nasional Y = Rp${Y} triliun, berapakah saldo neraca perdagangan (X − M)? (Negatif berarti defisit)`,
+            unit: 'triliun rupiah',
+            answer: nx,
+            tolerance: 1,
+            solution: `M = ${m} × ${Y} = ${fmt(M)} triliun.\nNeraca Perdagangan = X − M = ${X} − ${fmt(M)} = ${fmt(nx)} triliun rupiah.`
+          });
+        } else {
+          const b = 0.75;
+          const m = 0.15;
+          const dX = 40 + (i % 8) * 10;
+          const dY = r2(dX / (1 - b + m));
+          qs.push({
+            id: `b6-n-${k}`,
+            topic: 'Dampak Kenaikan Ekspor',
+            question: `Dalam ekonomi terbuka bersistem pajak tetap dengan MPC = ${b} dan M = ${m}Y, lonjakan permintaan dunia menaikkan ekspor sebesar ΔX = Rp${dX} triliun. Berapakah pertambahan pendapatan nasional (ΔY)?`,
+            unit: 'triliun rupiah',
+            answer: dY,
+            tolerance: 0.5,
+            solution: `k = 1 / (1 − ${b} + ${m}) = 1 / 0,4 = 2,5\nΔY = 2,5 × ${dX} = ${fmt(dY)} triliun rupiah.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    function genBab6Sulit() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const a = 400;
+          const b = 0.75;
+          const T = 400;
+          const I = 500;
+          const G = 400;
+          const X = 400 + (i % 8) * 50;
+          const m = 0.15;
+          const yEq = (a - b * T + I + G + X) / (1 - b + m);
+          const M = m * yEq;
+          const nx = r2(X - M);
+          qs.push({
+            id: `b6-s-${k}`,
+            topic: 'Keseimbangan & Neraca Perdagangan',
+            question: `Diketahui C = ${a} + ${b}Yd, pajak tetap T = ${T}, I = ${I}, G = ${G}, X = ${X}, dan M = ${m}Y (triliun). Hitunglah saldo neraca perdagangan (X − M) pada tingkat keseimbangan!`,
+            unit: 'triliun rupiah',
+            answer: nx,
+            tolerance: 1,
+            solution: `1. Y = (${a - b * T + I + G + X}) / (1 − ${b} + ${m}) = ${fmt(yEq)}\n2. M = ${m} × ${fmt(yEq)} = ${fmt(M)}\n3. X − M = ${X} − ${fmt(M)} = ${fmt(nx)} triliun rupiah.`
+          });
+        } else if (t === 1) {
+          const b = 0.8;
+          const tx = 0.25;
+          const m = [0.1, 0.2][i % 2];
+          const kClosed = 1 / (1 - b * (1 - tx));
+          const kOpen = 1 / (1 - b * (1 - tx) + m);
+          const diff = r2(kClosed - kOpen);
+          qs.push({
+            id: `b6-s-${k}`,
+            topic: 'Multiplier Tertutup vs Terbuka',
+            question: `Suatu negara memiliki MPC = ${b} dan pajak T = ${tx}Y. Jika perekonomian dibuka dengan fungsi impor M = ${m}Y, berapakah selisih penurunan nilai multiplier dibanding saat perekonomian masih tertutup?`,
+            unit: '',
+            answer: diff,
+            tolerance: 0.02,
+            solution: `k tertutup = 1 / (1 − 0,6) = ${fmt(kClosed)}\nk terbuka = 1 / (1 − 0,6 + ${m}) = ${fmt(kOpen)}\nSelisih = ${fmt(kClosed)} − ${fmt(kOpen)} = ${fmt(diff)}.`
+          });
+        } else if (t === 2) {
+          const a = 500;
+          const b = 0.8;
+          const tx = 0.25;
+          const I = 500;
+          const G = 1000;
+          const X = 800;
+          const m = 0.1;
+          const yEq = (a + I + G + X) / (1 - b * (1 - tx) + m);
+          const yf = yEq + 200 + (i % 6) * 50;
+          const dG = r2((yf - yEq) * (1 - b * (1 - tx) + m));
+          qs.push({
+            id: `b6-s-${k}`,
+            topic: 'Target Full-Employment Terbuka',
+            question: `Pada ekonomi terbuka (C = 500 + 0,8Yd, T = 0,25Y, I = 500, G = 1000, X = 800, M = 0,1Y), pendapatan keseimbangan awal adalah Y = 5.600. Agar mencapai full-employment Yf = ${yf} triliun, berapa tambahan pengeluaran pemerintah (ΔG) yang diperlukan?`,
+            unit: 'triliun rupiah',
+            answer: dG,
+            tolerance: 1,
+            solution: `k = 1 / (1 − 0,6 + 0,1) = 2\nΔY = ${yf} − 5.600 = ${yf - 5600}\nΔG = ${yf - 5600} / 2 = ${fmt(dG)} triliun rupiah.`
+          });
+        } else if (t === 3) {
+          const b = 0.8;
+          const tx = 0.25;
+          const m = 0.1;
+          const dX = 100 + (i % 6) * 25;
+          const dY = dX / (1 - b * (1 - tx) + m);
+          const dM = r2(m * dY);
+          qs.push({
+            id: `b6-s-${k}`,
+            topic: 'Kenaikan Impor Akibat ΔX',
+            question: `Dalam ekonomi terbuka dengan MPC = ${b}, pajak T = ${tx}Y, dan impor M = ${m}Y, ekspor meningkat sebesar ΔX = Rp${dX} triliun. Berapakah kenaikan impor (ΔM) yang ikut terpicu?`,
+            unit: 'triliun rupiah',
+            answer: dM,
+            tolerance: 0.5,
+            solution: `1. k = 1 / (1 − 0,6 + 0,1) = 2\n2. ΔY = 2 × ${dX} = ${fmt(dY)}\n3. ΔM = 0,1 × ${fmt(dY)} = ${fmt(dM)} triliun rupiah.`
+          });
+        } else {
+          const b = 0.75;
+          const tx = 0.2;
+          const m = 0.1;
+          const dM0 = 30 + (i % 6) * 10;
+          const dY = r2(dM0 / (1 - b * (1 - tx) + m));
+          qs.push({
+            id: `b6-s-${k}`,
+            topic: 'Dampak Impor Otonom',
+            question: `Dengan MPC = ${b}, T = ${tx}Y, dan M = M₀ + ${m}Y, kenaikan harga dalam negeri menaikkan impor otonom sebesar ΔM₀ = Rp${dM0} triliun. Berapakah besar penurunan pendapatan nasional yang terjadi?`,
+            unit: 'triliun rupiah',
+            answer: dY,
+            tolerance: 0.5,
+            solution: `k = 1 / (1 − 0,6 + 0,1) = 2\nPenurunan Y = 2 × ${dM0} = ${fmt(dY)} triliun rupiah.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    function genBab6SangatSulit() {
+      const qs = [];
+      for (let i = 0; i < 50; i++) {
+        const k = i + 1;
+        const t = i % 5;
+        if (t === 0) {
+          const b = 0.8;
+          const tx = 0.25;
+          const m = 0.1;
+          const dX = 100 + (i % 5) * 40;
+          const dY = dX / (1 - b * (1 - tx) + m);
+          const dT = r2(tx * dY);
+          const dM = r2(m * dY);
+          const ans = r2(dT + dM);
+          qs.push({
+            id: `b6-ss-${k}`,
+            topic: 'Total Kenaikan Bocoran Pajak + Impor',
+            question: `Pada ekonomi terbuka (MPC = ${b}, T = ${tx}Y, M = ${m}Y), peningkatan ekspor sebesar ΔX = Rp${dX} triliun mendorong ekspansi ekonomi. Berapakah jumlah total kenaikan pajak pemerintah (ΔT) ditambah kenaikan impor (ΔM)?`,
+            unit: 'triliun rupiah',
+            answer: ans,
+            tolerance: 0.6,
+            solution: `1. ΔY = 2 × ${dX} = ${fmt(dY)}\n2. ΔT = ${tx} × ${fmt(dY)} = ${fmt(dT)}\n3. ΔM = ${m} × ${fmt(dY)} = ${fmt(dM)}\n4. Total = ${fmt(dT)} + ${fmt(dM)} = ${fmt(ans)} triliun rupiah.`
+          });
+        } else if (t === 1) {
+          const a = 500;
+          const b = 0.8;
+          const tx = 0.25;
+          const I = 500;
+          const G = 1000;
+          const X = 800;
+          const m = 0.1;
+          const yf = 6000 + (i % 5) * 200;
+          const dT = r2((yf - 5600) * (1 - b * (1 - tx) + m) / b);
+          qs.push({
+            id: `b6-ss-${k}`,
+            topic: 'Penurunan Pajak Menuju Full-Employment',
+            question: `Diketahui keseimbangan ekonomi terbuka awal pada Y = 5.600 triliun (C = 500 + 0,8Yd, T = 0,25Y, M = 0,1Y). Untuk mencapai kesempatan kerja penuh Yf = Rp${yf} triliun hanya dengan memotong pajak sekaligus (lump-sum), berapa besar penurunan pajak (ΔT) yang dibutuhkan?`,
+            unit: 'triliun rupiah',
+            answer: dT,
+            tolerance: 1,
+            solution: `ΔY = ${yf} − 5.600 = ${yf - 5600}\nPenyebut = 1 − 0,6 + 0,1 = 0,5\nΔT = (${yf - 5600} × 0,5) / 0,8 = ${fmt(dT)} triliun rupiah.`
+          });
+        } else if (t === 2) {
+          const X = 600 + (i % 6) * 50;
+          const G = 900 + (i % 5) * 50;
+          const T = 750 + (i % 4) * 50;
+          const M = 780 + (i % 5) * 40;
+          const bs = T - G;
+          const nx = X - M;
+          const twin = r2(bs + nx);
+          qs.push({
+            id: `b6-ss-${k}`,
+            topic: 'Analisis Twin Deficit',
+            question: `Pada suatu tahun, pemerintah mencatat penerimaan pajak T = Rp${T} triliun dengan belanja G = Rp${G} triliun. Di sektor luar negeri, ekspor X = Rp${X} triliun dan impor M = Rp${M} triliun. Hitunglah penjumlahan saldo anggaran pemerintah dan neraca perdagangan: (T − G) + (X − M)!`,
+            unit: 'triliun rupiah',
+            answer: twin,
+            tolerance: 0.5,
+            solution: `Saldo Anggaran = ${T} − ${G} = ${bs}\nNeraca Perdagangan = ${X} − ${M} = ${nx}\nTotal = (${bs}) + (${nx}) = ${twin} triliun rupiah.`
+          });
+        } else if (t === 3) {
+          const b = 0.8;
+          const tx = 0.25;
+          const m = 0.1;
+          const dX = 100 + (i % 5) * 20;
+          const dY = dX / (1 - b * (1 - tx) + m);
+          const dYd = (1 - tx) * dY;
+          const dC = r2(b * dYd);
+          qs.push({
+            id: `b6-ss-${k}`,
+            topic: 'Kenaikan Konsumsi di Ekonomi Terbuka',
+            question: `Dalam ekonomi terbuka (MPC = ${b}, T = ${tx}Y, M = ${m}Y), ekspor naik sebesar ΔX = Rp${dX} triliun. Berapakah kenaikan konsumsi rumah tangga (ΔC) yang tercipta pada keseimbangan baru?`,
+            unit: 'triliun rupiah',
+            answer: dC,
+            tolerance: 0.6,
+            solution: `1. ΔY = 2 × ${dX} = ${fmt(dY)}\n2. ΔYd = (1 − ${tx}) × ${fmt(dY)} = ${fmt(dYd)}\n3. ΔC = ${b} × ${fmt(dYd)} = ${fmt(dC)} triliun rupiah.`
+          });
+        } else {
+          const b = 0.75;
+          const tx = 0.2;
+          const m = 0.1;
+          const dI = 50 + (i % 6) * 15;
+          const dY = dI / (1 - b * (1 - tx) + m);
+          const dS = r2((1 - b) * (1 - tx) * dY);
+          qs.push({
+            id: `b6-ss-${k}`,
+            topic: 'Kenaikan Tabungan Rumah Tangga',
+            question: `Diketahui perekonomian terbuka dengan MPC = ${b}, pajak T = ${tx}Y, dan impor M = ${m}Y. Apabila investasi swasta bertambah sebesar ΔI = Rp${dI} triliun, berapakah pertambahan tabungan rumah tangga (ΔS)?`,
+            unit: 'triliun rupiah',
+            answer: dS,
+            tolerance: 0.5,
+            solution: `1. ΔY = 2 × ${dI} = ${fmt(dY)}\n2. ΔYd = (1 − ${tx}) × ${fmt(dY)} = ${fmt((1 - tx) * dY)}\n3. ΔS = (1 − ${b}) × ${fmt((1 - tx) * dY)} = ${fmt(dS)} triliun rupiah.`
+          });
+        }
+      }
+      return qs;
+    }
+
+    // =========================================================================
+    // STATE & STORAGE
+    // =========================================================================
+    const ALL_QUESTIONS = buildAllQuestions();
+
+    let state = {
+      activeChapter: 'bab2',
+      activeSubTab: 'summary', // 'summary' | 'questions'
+      activeDifficulty: 'normal', // 'normal' | 'sulit' | 'sangat_sulit'
+      activeFilter: 'all', // 'all' | 'unanswered' | 'correct' | 'wrong'
+      answers: {}, // { [questionId]: { value: string, status: 'correct' | 'wrong' } }
+      openSolutions: {} // { [questionId]: boolean }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.answers = parsed.answers || {};
+          }
+        }
+      } catch (e) {
+        // Abaikan jika localStorage tidak tersedia
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: state.answers }));
+      } catch (e) {
+        // Abaikan
+      }
+    }
+
+    function getLevelQuestions(chapterId, diffId) {
+      return (ALL_QUESTIONS[chapterId] && ALL_QUESTIONS[chapterId][diffId]) || [];
+    }
+
+    function getChapterQuestions(chapterId) {
+      const ch = ALL_QUESTIONS[chapterId];
+      if (!ch) return [];
+      return [...ch.normal, ...ch.sulit, ...ch.sangat_sulit];
+    }
+
+    function countCorrect(questions) {
+      let c = 0;
+      for (const q of questions) {
+        if (state.answers[q.id] && state.answers[q.id].status === 'correct') c++;
+      }
+      return c;
+    }
+
+    function countTotalCorrect() {
+      let total = 0;
+      for (const ch of CHAPTERS) {
+        total += countCorrect(getChapterQuestions(ch.id));
+      }
+      return total;
+    }
+
+    function findQuestion(qId) {
+      const list = getLevelQuestions(state.activeChapter, state.activeDifficulty);
+      return list.find(q => q.id === qId) || null;
+    }
+
+    // =========================================================================
+    // NAVIGASI
+    // =========================================================================
+    function showLanding() {
+      document.getElementById('landing-view').classList.remove('hidden');
+      document.getElementById('practice-view').classList.add('hidden');
+      updateGlobalProgress();
+      renderLandingChapters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startPractice(chapterId, subTab = 'summary') {
+      state.activeChapter = chapterId;
+      state.activeSubTab = subTab;
+      state.activeFilter = 'all';
+      document.getElementById('landing-view').classList.add('hidden');
+      document.getElementById('practice-view').classList.remove('hidden');
+      renderPracticeView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectChapter(chapterId) {
+      state.activeChapter = chapterId;
+      state.activeFilter = 'all';
+      renderPracticeView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectSubTab(subTab) {
+      state.activeSubTab = subTab;
+      renderSubTabs();
+    }
+
+    function selectDifficulty(diffId) {
+      state.activeDifficulty = diffId;
+      state.activeFilter = 'all';
+      renderDifficultyTabs();
+      renderFilterButtons();
+      renderQuestions();
+    }
+
+    function setFilter(filterId) {
+      state.activeFilter = filterId;
+      renderFilterButtons();
+      renderQuestions();
+    }
+
+    // =========================================================================
+    // RENDERING
+    // =========================================================================
+    function updateGlobalProgress() {
+      const total = countTotalCorrect();
+      const hdr = document.getElementById('header-total-correct');
+      const lnd = document.getElementById('landing-total-correct');
+      const bar = document.getElementById('landing-total-bar');
+      if (hdr) hdr.textContent = total;
+      if (lnd) lnd.textContent = total;
+      if (bar) bar.style.width = `${Math.min(100, (total / 600) * 100)}%`;
+    }
+
+    function renderLandingChapters() {
+      const grid = document.getElementById('landing-chapters-grid');
+      if (!grid) return;
+
+      grid.innerHTML = CHAPTERS.map(ch => {
+        const chQs = getChapterQuestions(ch.id);
+        const correct = countCorrect(chQs);
+        const pct = Math.round((correct / chQs.length) * 100);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:border-brand-300 hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">${ch.code}</span>
+                <span class="text-xs font-semibold text-slate-500">${correct} / ${chQs.length} Benar</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-1.5">${ch.title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">${ch.desc}</p>
+              <div class="w-full h-1.5 bg-slate-100 rounded-full mt-4 overflow-hidden">
+                <div class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-2">
+              <button onclick="startPractice('${ch.id}', 'summary')" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-200 transition">
+                📖 Rangkuman
+              </button>
+              <button onclick="startPractice('${ch.id}', 'questions')" class="flex-1 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-semibold hover:bg-brand-700 transition">
+                ✏️ Latihan (150)
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPracticeView() {
+      updateGlobalProgress();
+      renderChapterTabs();
+      const ch = CHAPTERS.find(c => c.id === state.activeChapter);
+      const chQs = getChapterQuestions(state.activeChapter);
+      const correct = countCorrect(chQs);
+
+      document.getElementById('active-chapter-badge').textContent = ch.code;
+      document.getElementById('active-chapter-title').textContent = ch.title;
+      document.getElementById('active-chapter-desc').textContent = ch.desc;
+      document.getElementById('active-chapter-progress-text').textContent = `${correct} / ${chQs.length}`;
+      document.getElementById('active-chapter-progress-bar').style.width = `${Math.round((correct / chQs.length) * 100)}%`;
+
+      renderSubTabs();
+      renderSummary();
+      renderDifficultyTabs();
+      renderFilterButtons();
+      renderQuestions();
+    }
+
+    function renderChapterTabs() {
+      const container = document.getElementById('chapter-tabs');
+      if (!container) return;
+
+      container.innerHTML = CHAPTERS.map(ch => {
+        const isActive = ch.id === state.activeChapter;
+        const correct = countCorrect(getChapterQuestions(ch.id));
+        const activeCls = isActive
+          ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900';
+        const pillCls = isActive
+          ? 'bg-white/20 text-white'
+          : 'bg-slate-100 text-slate-500';
+        return `
+          <button onclick="selectChapter('${ch.id}')" class="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-semibold transition ${activeCls}">
+            <span>${ch.code}: ${ch.shortTitle}</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${pillCls}">${correct}/150</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSubTabs() {
+      const btnSum = document.getElementById('subtab-summary');
+      const btnQ = document.getElementById('subtab-questions');
+      const secSum = document.getElementById('summary-section');
+      const secQ = document.getElementById('questions-section');
+
+      const active = 'bg-brand-600 text-white shadow-sm';
+      const inactive = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+
+      if (state.activeSubTab === 'summary') {
+        btnSum.className = `px-4 py-2.5 rounded-xl text-sm font-semibold transition ${active}`;
+        btnQ.className = `px-4 py-2.5 rounded-xl text-sm font-semibold transition ${inactive}`;
+        secSum.classList.remove('hidden');
+        secQ.classList.add('hidden');
+      } else {
+        btnSum.className = `px-4 py-2.5 rounded-xl text-sm font-semibold transition ${inactive}`;
+        btnQ.className = `px-4 py-2.5 rounded-xl text-sm font-semibold transition ${active}`;
+        secSum.classList.add('hidden');
+        secQ.classList.remove('hidden');
+      }
+    }
+
+    function renderSummary() {
+      const el = document.getElementById('summary-section');
+      const data = CHAPTER_SUMMARIES[state.activeChapter];
+      if (!el || !data) return;
+
+      const conceptsHtml = data.concepts.map((c, idx) => `
+        <div class="bg-slate-50 rounded-xl border border-slate-200/80 p-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="w-6 h-6 rounded-lg bg-brand-100 text-brand-700 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+            <h4 class="font-bold text-slate-900 text-sm">${c.title}</h4>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${c.text}</p>
+        </div>
+      `).join('');
+
+      const formulasHtml = data.formulas.map(f => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white border border-slate-200 rounded-xl px-4 py-3">
+          <span class="text-xs font-semibold text-slate-500">${f.label}</span>
+          <code class="text-xs sm:text-sm font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg">${f.expr}</code>
+        </div>
+      `).join('');
+
+      el.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 mb-2">Gambaran Umum</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${data.overview}</p>
+          </div>
+
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-3">Konsep Inti Materi</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${conceptsHtml}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-3">Rumus Penting</h3>
+            <div class="space-y-2">
+              ${formulasHtml}
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">💡 Tips Cepat UAS</div>
+            <p class="text-sm text-amber-900 leading-relaxed">${data.tips}</p>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button onclick="selectSubTab('questions')" class="px-6 py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold shadow-sm hover:bg-brand-700 transition">
+              Mulai Latihan Soal (150) →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDifficultyTabs() {
+      const el = document.getElementById('difficulty-tabs');
+      if (!el) return;
+
+      el.innerHTML = DIFFICULTIES.map(d => {
+        const isActive = d.id === state.activeDifficulty;
+        const qs = getLevelQuestions(state.activeChapter, d.id);
+        const correct = countCorrect(qs);
+        let cls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        if (isActive) {
+          if (d.id === 'normal') cls = 'bg-emerald-600 text-white border-emerald-600 shadow-sm';
+          if (d.id === 'sulit') cls = 'bg-amber-500 text-white border-amber-500 shadow-sm';
+          if (d.id === 'sangat_sulit') cls = 'bg-rose-600 text-white border-rose-600 shadow-sm';
+        }
+        return `
+          <button onclick="selectDifficulty('${d.id}')" class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center gap-2 ${cls}">
+            <span>${d.label}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[11px] ${isActive ? 'bg-white/25 text-white' : 'bg-white text-slate-600'}">${correct}/50</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const f = btn.getAttribute('data-filter');
+        if (f === state.activeFilter) {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-slate-900 text-white';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+    }
+
+    function renderQuestions() {
+      const listEl = document.getElementById('questions-list');
+      if (!listEl) return;
+
+      const allLevelQs = getLevelQuestions(state.activeChapter, state.activeDifficulty);
+      const diffMeta = DIFFICULTIES.find(d => d.id === state.activeDifficulty);
+
+      const filtered = allLevelQs
+        .map((q, idx) => ({ ...q, number: idx + 1 }))
+        .filter(q => {
+          const ans = state.answers[q.id];
+          if (state.activeFilter === 'unanswered') return !ans;
+          if (state.activeFilter === 'correct') return ans && ans.status === 'correct';
+          if (state.activeFilter === 'wrong') return ans && ans.status === 'wrong';
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <div class="text-slate-400 text-3xl mb-2">📭</div>
+            <h3 class="font-bold text-slate-800 mb-1">Tidak ada soal pada filter ini</h3>
+            <p class="text-sm text-slate-500 mb-4">Coba ganti filter status ke "Semua (50)" untuk melihat seluruh soal.</p>
+            <button onclick="setFilter('all')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">
+              Tampilkan Semua Soal
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(q => {
+        const rec = state.answers[q.id];
+        const isCorrect = rec && rec.status === 'correct';
+        const isWrong = rec && rec.status === 'wrong';
+        const val = rec ? escapeHtml(rec.value) : '';
+        const showSol = Boolean(state.openSolutions[q.id]);
+
+        let cardBorder = 'border-slate-200';
+        let statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 text-xs font-semibold">Belum Dijawab</span>';
+        if (isCorrect) {
+          cardBorder = 'border-emerald-300 ring-1 ring-emerald-100';
+          statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">✓ Benar</span>';
+        } else if (isWrong) {
+          cardBorder = 'border-rose-300 ring-1 ring-rose-100';
+          statusBadge = '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold">✕ Salah</span>';
+        }
+
+        let diffBadgeCls = 'bg-emerald-50 text-emerald-700';
+        if (state.activeDifficulty === 'sulit') diffBadgeCls = 'bg-amber-50 text-amber-700';
+        if (state.activeDifficulty === 'sangat_sulit') diffBadgeCls = 'bg-rose-50 text-rose-700';
+
+        const feedbackHtml = rec
+          ? isCorrect
+            ? `<div class="mt-3 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-medium">
+                 Mantap! Jawaban kamu benar (<strong>${fmt(q.answer)}</strong> ${q.unit}).
+               </div>`
+            : `<div class="mt-3 px-4 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-medium">
+                 Kurang tepat. Coba hitung ulang atau klik <strong>Pembahasan</strong> untuk melihat langkah penyelesaiannya.
+               </div>`
+          : '';
+
+        return `
+          <article id="card-${q.id}" class="bg-white rounded-2xl border ${cardBorder} p-5 sm:p-6 shadow-sm transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">No. ${q.number}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-semibold">${escapeHtml(q.topic)}</span>
+                <span class="px-2.5 py-1 rounded-lg ${diffBadgeCls} text-xs font-semibold">${diffMeta.label}</span>
+              </div>
+              <div>${statusBadge}</div>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed mb-4">
+              ${escapeHtml(q.question)}
+            </p>
+
+            <form onsubmit="event.preventDefault(); checkAnswer('${q.id}');" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div class="relative flex-1 flex items-center">
+                <input
+                  id="input-${q.id}"
+                  type="text"
+                  inputmode="decimal"
+                  value="${val}"
+                  placeholder="Masukkan jawaban angka..."
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 transition"
+                />
+                ${q.unit ? `<span class="absolute right-3 text-xs font-semibold text-slate-400 pointer-events-none">${escapeHtml(q.unit)}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="submit" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 active:scale-[0.98] transition">
+                  Periksa
+                </button>
+                <button type="button" onclick="toggleSolution('${q.id}')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition">
+                  ${showSol ? 'Tutup' : 'Pembahasan'}
+                </button>
+              </div>
+            </form>
+
+            ${feedbackHtml}
+
+            <div id="sol-${q.id}" class="${showSol ? '' : 'hidden'} mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Pembahasan Langkah demi Langkah</div>
+              <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-700 leading-relaxed m-0">${escapeHtml(q.solution)}</pre>
+              <div class="mt-2 pt-2 border-t border-slate-200 text-xs font-bold text-brand-700">
+                Jawaban Akhir: ${fmt(q.answer)} ${escapeHtml(q.unit)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // AKSI JAWABAN & MODAL
+    // =========================================================================
+    function checkAnswer(qId) {
+      const q = findQuestion(qId);
+      const inputEl = document.getElementById(`input-${qId}`);
+      if (!q || !inputEl) return;
+
+      const raw = inputEl.value;
+      const num = parseNum(raw);
+      if (isNaN(num)) {
+        inputEl.focus();
+        inputEl.classList.add('border-rose-400', 'ring-2', 'ring-rose-100');
+        setTimeout(() => inputEl.classList.remove('border-rose-400', 'ring-2', 'ring-rose-100'), 1200);
+        return;
+      }
+
+      const isCorrect = Math.abs(num - q.answer) <= q.tolerance;
+      state.answers[qId] = {
+        value: raw.trim(),
+        status: isCorrect ? 'correct' : 'wrong'
+      };
+      if (!isCorrect) {
+        state.openSolutions[qId] = false;
+      }
+      saveState();
+
+      // Update UI tanpa kehilangan fokus scroll
+      updateGlobalProgress();
+      renderChapterTabs();
+      renderDifficultyTabs();
+      const chQs = getChapterQuestions(state.activeChapter);
+      const chCorrect = countCorrect(chQs);
+      document.getElementById('active-chapter-progress-text').textContent = `${chCorrect} / ${chQs.length}`;
+      document.getElementById('active-chapter-progress-bar').style.width = `${Math.round((chCorrect / chQs.length) * 100)}%`;
+      renderQuestions();
+    }
+
+    function toggleSolution(qId) {
+      state.openSolutions[qId] = !state.openSolutions[qId];
+      const solEl = document.getElementById(`sol-${qId}`);
+      if (solEl) {
+        solEl.classList.toggle('hidden');
+      } else {
+        renderQuestions();
+      }
+    }
+
+    function openFormulaModal() {
+      const body = document.getElementById('formula-modal-body');
+      if (body) {
+        body.innerHTML = CHAPTERS.map(ch => {
+          const sum = CHAPTER_SUMMARIES[ch.id];
+          return `
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 font-bold text-slate-900 text-sm">
+                ${ch.code} — ${ch.title}
+              </div>
+              <div class="p-3 space-y-2">
+                ${sum.formulas.map(f => `
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+                    <span class="text-slate-600 font-medium">${f.label}</span>
+                    <code class="text-brand-700 bg-brand-50 px-2 py-1 rounded-md font-bold">${f.expr}</code>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('formula-modal').classList.remove('hidden');
+    }
+
+    function closeFormulaModal() {
+      document.getElementById('formula-modal').classList.add('hidden');
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmReset(scope) {
+      if (scope === 'level') {
+        const list = getLevelQuestions(state.activeChapter, state.activeDifficulty);
+        for (const q of list) {
+          delete state.answers[q.id];
+          delete state.openSolutions[q.id];
+        }
+      } else if (scope === 'chapter') {
+        const list = getChapterQuestions(state.activeChapter);
+        for (const q of list) {
+          delete state.answers[q.id];
+          delete state.openSolutions[q.id];
+        }
+      }
+      saveState();
+      closeResetModal();
+      renderPracticeView();
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateGlobalProgress();
+      renderLandingChapters();
+    });
+  </script>
+</body>
+</html>
